@@ -1321,11 +1321,11 @@
       "sigma": 15.14,
       "units": 1,
       "stake_usd": 20,
-      "status": "open",
-      "result": null,
-      "score": null,
-      "pnl_units": null,
-      "pnl_usd": null,
+      "status": "graded",
+      "result": "L",
+      "score": "West Virginia Mountaineers 28 - Utah Utes 52",
+      "pnl_units": -1.0,
+      "pnl_usd": -20.0,
       "source": "market_only",
       "price_source": "SOP book (DraftKings/Betr/Bovada)",
       "n_books": 9,
@@ -1338,10 +1338,64 @@
       ],
       "grade": "C",
       "rules_version": "2026-10-12",
-      "close_captured_ct": "2026-11-27T09:42:10-06:00"
+      "close_captured_ct": "2026-11-27T09:42:10-06:00",
+      "graded_at_ct": "2026-11-28T09:36:44-06:00",
+      "score_source": "ESPN scoreboard event 401856880 (STATUS_FINAL)"
+    },
+    {
+      "id": "nhl-401892811-spread",
+      "label": "TRACK C",
+      "sport": "NHL",
+      "slate_date_ct": "2026-11-28",
+      "stamped_at_ct": "2026-11-28T09:36:45-06:00",
+      "kick_utc": "2026-11-28T23:10:00Z",
+      "kick_ct": "Sat 11/28 5:10 PM CT",
+      "matchup": "Tampa Bay Lightning at Florida Panthers",
+      "away": "Tampa Bay Lightning",
+      "home": "Florida Panthers",
+      "espn_event_id": "401892811",
+      "espn_home_id": "26",
+      "espn_away_id": "20",
+      "toa_event_id": "caa1c061c2ace9568a038a36abf48a25",
+      "market": "spread",
+      "side": "away",
+      "team": "Tampa Bay Lightning",
+      "selection": "Tampa Bay Lightning -1.5",
+      "line": -1.5,
+      "price_american": 230,
+      "book": "DraftKings",
+      "model_pct": 30.4,
+      "novig_pct": 30.4,
+      "implied_pct": 30.3,
+      "edge_pp": 0.1,
+      "gap_pp": 0.0,
+      "fpi_home_margin": null,
+      "mkt_home_margin": null,
+      "blend_home_margin": null,
+      "w_fpi": null,
+      "sigma": null,
+      "units": 1,
+      "stake_usd": 20,
+      "status": "open",
+      "result": null,
+      "score": null,
+      "pnl_units": null,
+      "pnl_usd": null,
+      "source": "market_only",
+      "price_source": "SOP book (DraftKings/Betr/Bovada)",
+      "n_books": 7,
+      "close_price_american": 230,
+      "close_line": -1.5,
+      "clv_pp": 0.0,
+      "grade_reasons": [
+        "edge +0.1pp < 3.0pp"
+      ],
+      "grade": "C",
+      "rules_version": "2026-10-12",
+      "close_captured_ct": "2026-11-28T09:36:45-06:00"
     }
   ],
-  "updated_at_ct": "2026-11-27T09:42:10-06:00",
+  "updated_at_ct": "2026-11-28T09:36:45-06:00",
   "model": {
     "name": "market + w·(FPI − market); NFL w=0 since 2026-10-04 (FPI history may be post-game, refit pending), CFB 0",
     "source": "betbot-revamp/research/upgrades-2026-10 u3_blend open|blend:fpi mean weekly weight; FINAL_REPORT 2026-10-02: every sport stays on paper",
@@ -1373,13 +1427,13 @@
     }
   },
   "summary": {
-    "record": "5-19-0",
+    "record": "5-20-0",
     "w": 5,
-    "l": 19,
+    "l": 20,
     "p": 0,
-    "units": -8.24,
-    "usd": -164.8,
-    "graded": 24,
+    "units": -9.24,
+    "usd": -184.8,
+    "graded": 25,
     "open": 1,
     "by_grade": {
       "A": {
@@ -1445,13 +1499,13 @@
         "open": 0
       },
       "C": {
-        "record": "5-17-0",
+        "record": "5-18-0",
         "w": 5,
-        "l": 17,
+        "l": 18,
         "p": 0,
-        "units": -6.24,
-        "usd": -124.8,
-        "graded": 22,
+        "units": -7.24,
+        "usd": -144.8,
+        "graded": 23,
         "open": 1
       },
       "pre_grades": {
@@ -1477,14 +1531,14 @@
         "open": 0
       },
       "CFB": {
-        "record": "0-9-0",
+        "record": "0-10-0",
         "w": 0,
-        "l": 9,
+        "l": 10,
         "p": 0,
-        "units": -9.0,
-        "usd": -180.0,
-        "graded": 9,
-        "open": 1
+        "units": -10.0,
+        "usd": -200.0,
+        "graded": 10,
+        "open": 0
       },
       "NHL": {
         "record": "2-4-0",
@@ -1494,7 +1548,7 @@
         "units": 0.35,
         "usd": 7.0,
         "graded": 6,
-        "open": 0
+        "open": 1
       },
       "MLB": {
         "record": "0-0-0",
