@@ -23081,14 +23081,14 @@
               "goalie": "Akira Schmid",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
             "away": {
               "goalie": "Andrei Vasilevskiy",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             }
           },
@@ -23321,7 +23321,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-11-28T16:31:33-06:00"
+          "refreshed_ct": "2026-11-28T16:53:40-06:00"
         },
         "market_edge": {
           "ml": {
@@ -25828,14 +25828,14 @@
               "goalie": "Jordan Binnington",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
             "away": {
               "goalie": "Clay Stevenson",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             }
           },
@@ -26068,7 +26068,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-11-28T16:31:33-06:00"
+          "refreshed_ct": "2026-11-28T16:53:40-06:00"
         },
         "market_edge": {
           "ml": {
@@ -26375,14 +26375,14 @@
               "goalie": "Connor Hellebuyck",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
             "away": {
               "goalie": "Nico Daws",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             }
           },
@@ -26615,7 +26615,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-11-28T16:31:33-06:00"
+          "refreshed_ct": "2026-11-28T16:53:40-06:00"
         },
         "market_edge": {
           "ml": {
@@ -26922,14 +26922,14 @@
               "goalie": "Arturs Silovs",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
             "away": {
               "goalie": "Sergei Bobrovsky",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             }
           },
@@ -27162,7 +27162,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-11-28T16:31:33-06:00"
+          "refreshed_ct": "2026-11-28T16:53:40-06:00"
         },
         "market_edge": {
           "ml": {
@@ -27697,7 +27697,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-11-28T16:31:33-06:00"
+          "refreshed_ct": "2026-11-28T16:53:40-06:00"
         },
         "market_edge": {
           "ml": {
@@ -28004,7 +28004,7 @@
               "goalie": "Joonas Korpisalo",
               "status": "Likely",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
             "away": null
@@ -28238,7 +28238,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-11-28T16:31:33-06:00"
+          "refreshed_ct": "2026-11-28T16:53:40-06:00"
         },
         "market_edge": {
           "ml": {
@@ -28545,7 +28545,7 @@
               "goalie": "Pyotr Kochetkov",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
             "away": null
@@ -28779,7 +28779,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-11-28T16:31:33-06:00"
+          "refreshed_ct": "2026-11-28T16:53:40-06:00"
         },
         "market_edge": {
           "ml": {
@@ -30730,14 +30730,14 @@
               "goalie": "Joseph Woll",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
             "away": {
               "goalie": "Ilya Sorokin",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             }
           },
@@ -30970,7 +30970,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-11-28T16:31:33-06:00"
+          "refreshed_ct": "2026-11-28T16:53:40-06:00"
         },
         "market_edge": {
           "ml": {
@@ -31277,14 +31277,14 @@
               "goalie": "Jake Oettinger",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
             "away": {
               "goalie": "Sebastian Cossa",
               "status": "Likely",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             }
           },
@@ -31517,7 +31517,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-11-28T16:31:33-06:00"
+          "refreshed_ct": "2026-11-28T16:53:40-06:00"
         },
         "market_edge": {
           "ml": {
@@ -32944,14 +32944,14 @@
               "goalie": "Scott Wedgewood",
               "status": "Likely",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
             "away": {
               "goalie": "Alex Nedeljkovic",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             }
           },
@@ -33184,7 +33184,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-11-28T16:31:33-06:00"
+          "refreshed_ct": "2026-11-28T16:53:40-06:00"
         },
         "market_edge": {
           "ml": {
@@ -33491,14 +33491,14 @@
               "goalie": "Anton Forsberg",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
             "away": {
               "goalie": "Lukas Dostal",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-11-28T16:31:33-06:00",
+              "seen_time_ct": "2026-11-28T16:53:40-06:00",
               "file": "nhl_goalie_log.jsonl"
             }
           },
@@ -33731,7 +33731,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-11-28T16:31:33-06:00"
+          "refreshed_ct": "2026-11-28T16:53:40-06:00"
         },
         "market_edge": {
           "ml": {
@@ -35938,7 +35938,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-11-28T16:31:33-06:00"
+          "refreshed_ct": "2026-11-28T16:53:40-06:00"
         },
         "market_edge": {
           "ml": {
