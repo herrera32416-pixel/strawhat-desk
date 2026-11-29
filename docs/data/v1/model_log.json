@@ -61645,7 +61645,7 @@
      "model_pct": 49.5
     }
    ],
-   "status": "open",
+   "status": "graded",
    "snapshots": [
     {
      "snapshot_at_ct": "2026-11-27T09:42:10-06:00",
@@ -61670,7 +61670,14 @@
       }
      ]
     }
-   ]
+   ],
+   "score": "Montréal Canadiens 2 - Vegas Golden Knights 6",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Vegas Golden Knights ML",
+   "model_brier": 0.255,
+   "model_side_won": false,
+   "novig_brier": 0.248,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892810-spread",
@@ -61707,7 +61714,7 @@
      "model_pct": 29.8
     }
    ],
-   "status": "open",
+   "status": "graded",
    "snapshots": [
     {
      "snapshot_at_ct": "2026-11-27T09:42:10-06:00",
@@ -61732,7 +61739,14 @@
       }
      ]
     }
-   ]
+   ],
+   "score": "Montréal Canadiens 2 - Vegas Golden Knights 6",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Vegas Golden Knights -1.5",
+   "model_brier": 0.4928,
+   "model_side_won": false,
+   "novig_brier": 0.4789,
+   "novig_side_won": false
   },
   {
    "id": "nhl-401892810-total",
@@ -61769,7 +61783,7 @@
      "model_pct": 50.9
     }
    ],
-   "status": "open",
+   "status": "graded",
    "snapshots": [
     {
      "snapshot_at_ct": "2026-11-27T09:42:10-06:00",
@@ -61794,7 +61808,14 @@
       }
      ]
     }
-   ]
+   ],
+   "score": "Montréal Canadiens 2 - Vegas Golden Knights 6",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Over 6.5",
+   "model_brier": 0.2591,
+   "model_side_won": false,
+   "novig_brier": 0.2621,
+   "novig_side_won": false
   },
   {
    "id": "nhl-401892811-ml",
@@ -61831,7 +61852,7 @@
      "model_pct": 48.4
     }
    ],
-   "status": "open",
+   "status": "graded",
    "snapshots": [
     {
      "snapshot_at_ct": "2026-11-27T09:42:10-06:00",
@@ -61856,7 +61877,14 @@
       }
      ]
     }
-   ]
+   ],
+   "score": "Tampa Bay Lightning 2 - Florida Panthers 1",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Tampa Bay Lightning ML",
+   "model_brier": 0.2343,
+   "model_side_won": true,
+   "novig_brier": 0.2391,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892811-spread",
@@ -61893,7 +61921,7 @@
      "model_pct": 69.8
     }
    ],
-   "status": "open",
+   "status": "graded",
    "snapshots": [
     {
      "snapshot_at_ct": "2026-11-27T09:42:10-06:00",
@@ -61918,7 +61946,14 @@
       }
      ]
     }
-   ]
+   ],
+   "score": "Tampa Bay Lightning 2 - Florida Panthers 1",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Florida Panthers +1.5",
+   "model_brier": 0.0912,
+   "model_side_won": true,
+   "novig_brier": 0.0924,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892811-total",
@@ -61955,7 +61990,7 @@
      "model_pct": 54.6
     }
    ],
-   "status": "open",
+   "status": "graded",
    "snapshots": [
     {
      "snapshot_at_ct": "2026-11-27T09:42:10-06:00",
@@ -61980,7 +62015,14 @@
       }
      ]
     }
-   ]
+   ],
+   "score": "Tampa Bay Lightning 2 - Florida Panthers 1",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Under 6.5",
+   "model_brier": 0.2061,
+   "model_side_won": true,
+   "novig_brier": 0.2134,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892816-ml",
@@ -62017,7 +62059,7 @@
      "model_pct": 69.3
     }
    ],
-   "status": "open",
+   "status": "graded",
    "snapshots": [
     {
      "snapshot_at_ct": "2026-11-27T09:42:10-06:00",
@@ -62042,7 +62084,14 @@
       }
      ]
     }
-   ]
+   ],
+   "score": "Ottawa Senators 2 - Carolina Hurricanes 3",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Carolina Hurricanes ML",
+   "model_brier": 0.0942,
+   "model_side_won": true,
+   "novig_brier": 0.093,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892816-spread",
@@ -62079,7 +62128,7 @@
      "model_pct": 48.3
     }
    ],
-   "status": "open",
+   "status": "graded",
    "snapshots": [
     {
      "snapshot_at_ct": "2026-11-27T09:42:10-06:00",
@@ -62104,7 +62153,14 @@
       }
      ]
     }
-   ]
+   ],
+   "score": "Ottawa Senators 2 - Carolina Hurricanes 3",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Ottawa Senators +1.5",
+   "model_brier": 0.2333,
+   "model_side_won": true,
+   "novig_brier": 0.2352,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892816-total",
@@ -62141,7 +62197,7 @@
      "model_pct": 51.7
     }
    ],
-   "status": "open",
+   "status": "graded",
    "snapshots": [
     {
      "snapshot_at_ct": "2026-11-27T09:42:10-06:00",
@@ -62166,7 +62222,14 @@
       }
      ]
     }
-   ]
+   ],
+   "score": "Ottawa Senators 2 - Carolina Hurricanes 3",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Under 6.5",
+   "model_brier": 0.2333,
+   "model_side_won": true,
+   "novig_brier": 0.2343,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892817-ml",
@@ -62203,8 +62266,15 @@
      "model_pct": 48.7
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Washington Capitals 4 - St Louis Blues 1",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Washington Capitals ML",
+   "model_brier": 0.2372,
+   "model_side_won": true,
+   "novig_brier": 0.2391,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892817-spread",
@@ -62241,8 +62311,13 @@
      "model_pct": null
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Washington Capitals 4 - St Louis Blues 1",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Washington Capitals -1.5",
+   "novig_brier": 0.4665,
+   "novig_side_won": false
   },
   {
    "id": "nhl-401892817-total",
@@ -62279,8 +62354,13 @@
      "model_pct": null
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Washington Capitals 4 - St Louis Blues 1",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Under 7",
+   "novig_brier": 0.2134,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892813-ml",
@@ -62317,8 +62397,15 @@
      "model_pct": 65.1
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Winnipeg Jets 1 - New Jersey Devils 2",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "New Jersey Devils ML",
+   "model_brier": 0.1218,
+   "model_side_won": true,
+   "novig_brier": 0.1246,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892813-spread",
@@ -62355,8 +62442,15 @@
      "model_pct": 43.4
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Winnipeg Jets 1 - New Jersey Devils 2",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Winnipeg Jets +1.5",
+   "model_brier": 0.1884,
+   "model_side_won": true,
+   "novig_brier": 0.1884,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892813-total",
@@ -62393,8 +62487,15 @@
      "model_pct": 51.8
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Winnipeg Jets 1 - New Jersey Devils 2",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Under 6.5",
+   "model_brier": 0.2323,
+   "model_side_won": true,
+   "novig_brier": 0.2304,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892815-ml",
@@ -62431,8 +62532,15 @@
      "model_pct": 52.0
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Toronto Maple Leafs 2 - Pittsburgh Penguins 3",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Pittsburgh Penguins ML",
+   "model_brier": 0.2304,
+   "model_side_won": true,
+   "novig_brier": 0.2304,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892815-spread",
@@ -62469,8 +62577,15 @@
      "model_pct": 32.0
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Toronto Maple Leafs 2 - Pittsburgh Penguins 3",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Toronto Maple Leafs +1.5",
+   "model_brier": 0.1024,
+   "model_side_won": true,
+   "novig_brier": 0.105,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892815-total",
@@ -62507,8 +62622,15 @@
      "model_pct": 45.2
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Toronto Maple Leafs 2 - Pittsburgh Penguins 3",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Under 6.5",
+   "model_brier": 0.3003,
+   "model_side_won": false,
+   "novig_brier": 0.308,
+   "novig_side_won": false
   },
   {
    "id": "nhl-401892812-ml",
@@ -62545,8 +62667,15 @@
      "model_pct": 50.9
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Nashville Predators 3 - Detroit Red Wings 2",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Nashville Predators ML",
+   "model_brier": 0.2591,
+   "model_side_won": false,
+   "novig_brier": 0.2601,
+   "novig_side_won": false
   },
   {
    "id": "nhl-401892812-spread",
@@ -62583,8 +62712,15 @@
      "model_pct": 29.3
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Nashville Predators 3 - Detroit Red Wings 2",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Nashville Predators +1.5",
+   "model_brier": 0.0858,
+   "model_side_won": true,
+   "novig_brier": 0.087,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892812-total",
@@ -62621,8 +62757,15 @@
      "model_pct": 45.4
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Nashville Predators 3 - Detroit Red Wings 2",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Under 5.5",
+   "model_brier": 0.2981,
+   "model_side_won": false,
+   "novig_brier": 0.297,
+   "novig_side_won": false
   },
   {
    "id": "nhl-401892814-ml",
@@ -62659,8 +62802,15 @@
      "model_pct": 61.9
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Calgary Flames 0 - New York Rangers 1",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "New York Rangers ML",
+   "model_brier": 0.1452,
+   "model_side_won": true,
+   "novig_brier": 0.1452,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892814-spread",
@@ -62697,8 +62847,15 @@
      "model_pct": 38.7
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Calgary Flames 0 - New York Rangers 1",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Calgary Flames +1.5",
+   "model_brier": 0.1498,
+   "model_side_won": true,
+   "novig_brier": 0.156,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892814-total",
@@ -62735,8 +62892,15 @@
      "model_pct": 48.1
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Calgary Flames 0 - New York Rangers 1",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Under 5.5",
+   "model_brier": 0.2694,
+   "model_side_won": false,
+   "novig_brier": 0.2777,
+   "novig_side_won": false
   },
   {
    "id": "nhl-401892818-ml",
@@ -62773,8 +62937,15 @@
      "model_pct": 47.1
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "New York Islanders 2 - Philadelphia Flyers 1",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "New York Islanders ML",
+   "model_brier": 0.2218,
+   "model_side_won": true,
+   "novig_brier": 0.2333,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892818-spread",
@@ -62811,8 +62982,15 @@
      "model_pct": 69.0
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "New York Islanders 2 - Philadelphia Flyers 1",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Philadelphia Flyers +1.5",
+   "model_brier": 0.0961,
+   "model_side_won": true,
+   "novig_brier": 0.093,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892818-total",
@@ -62849,8 +63027,13 @@
      "model_pct": null
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "New York Islanders 2 - Philadelphia Flyers 1",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Under 6",
+   "novig_brier": 0.2391,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892819-ml",
@@ -62887,8 +63070,15 @@
      "model_pct": 56.9
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Utah Mammoth 4 - Dallas Stars 7",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Dallas Stars ML",
+   "model_brier": 0.1858,
+   "model_side_won": true,
+   "novig_brier": 0.1815,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892819-spread",
@@ -62925,8 +63115,15 @@
      "model_pct": 34.5
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Utah Mammoth 4 - Dallas Stars 7",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Dallas Stars -1.5",
+   "model_brier": 0.429,
+   "model_side_won": false,
+   "novig_brier": 0.4173,
+   "novig_side_won": false
   },
   {
    "id": "nhl-401892819-total",
@@ -62963,8 +63160,13 @@
      "model_pct": null
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Utah Mammoth 4 - Dallas Stars 7",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Over 6",
+   "novig_brier": 0.2591,
+   "novig_side_won": false
   },
   {
    "id": "nhl-401892820-ml",
@@ -63001,8 +63203,15 @@
      "model_pct": 69.4
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "San Jose Sharks 3 - Colorado Avalanche 6",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Colorado Avalanche ML",
+   "model_brier": 0.0936,
+   "model_side_won": true,
+   "novig_brier": 0.098,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892820-spread",
@@ -63039,8 +63248,15 @@
      "model_pct": 47.8
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "San Jose Sharks 3 - Colorado Avalanche 6",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Colorado Avalanche -1.5",
+   "model_brier": 0.2725,
+   "model_side_won": false,
+   "novig_brier": 0.2725,
+   "novig_side_won": false
   },
   {
    "id": "nhl-401892820-total",
@@ -63077,8 +63293,15 @@
      "model_pct": 50.5
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "San Jose Sharks 3 - Colorado Avalanche 6",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Over 6.5",
+   "model_brier": 0.255,
+   "model_side_won": false,
+   "novig_brier": 0.254,
+   "novig_side_won": false
   },
   {
    "id": "nhl-401892821-ml",
@@ -63115,8 +63338,15 @@
      "model_pct": 56.2
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Anaheim Ducks 4 - Los Angeles Kings 5",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Los Angeles Kings ML",
+   "model_brier": 0.1918,
+   "model_side_won": true,
+   "novig_brier": 0.1892,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892821-spread",
@@ -63153,8 +63383,15 @@
      "model_pct": 34.3
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Anaheim Ducks 4 - Los Angeles Kings 5",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Anaheim Ducks +1.5",
+   "model_brier": 0.1176,
+   "model_side_won": true,
+   "novig_brier": 0.126,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892821-total",
@@ -63191,8 +63428,15 @@
      "model_pct": 51.4
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Anaheim Ducks 4 - Los Angeles Kings 5",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Over 6.5",
+   "model_brier": 0.2642,
+   "model_side_won": false,
+   "novig_brier": 0.2621,
+   "novig_side_won": false
   },
   {
    "id": "nhl-401892822-ml",
@@ -63229,8 +63473,15 @@
      "model_pct": 40.1
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Edmonton Oilers 3 - Seattle Kraken 2",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Edmonton Oilers ML",
+   "model_brier": 0.1608,
+   "model_side_won": true,
+   "novig_brier": 0.1584,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892822-spread",
@@ -63267,8 +63518,15 @@
      "model_pct": 61.9
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Edmonton Oilers 3 - Seattle Kraken 2",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Seattle Kraken +1.5",
+   "model_brier": 0.1452,
+   "model_side_won": true,
+   "novig_brier": 0.1521,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892822-total",
@@ -63305,34 +63563,269 @@
      "model_pct": 50.9
     }
    ],
+   "status": "graded",
+   "snapshots": [],
+   "score": "Edmonton Oilers 3 - Seattle Kraken 2",
+   "graded_at_ct": "2026-11-29T09:34:03-06:00",
+   "winner": "Under 6.5",
+   "model_brier": 0.2411,
+   "model_side_won": true,
+   "novig_brier": 0.246,
+   "novig_side_won": true
+  },
+  {
+   "id": "nhl-401892823-ml",
+   "sport": "NHL",
+   "market": "ml",
+   "logged_at_ct": "2026-11-29T09:34:03-06:00",
+   "snapshot_at_ct": "2026-11-29T09:34:03-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-29",
+   "kick_utc": "2026-11-29T19:10:00Z",
+   "matchup": "Minnesota Wild at Chicago Blackhawks",
+   "away": "Minnesota Wild",
+   "home": "Chicago Blackhawks",
+   "espn_event_id": "401892823",
+   "espn_home_id": "4",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Minnesota Wild ML",
+     "line": null,
+     "price_american": -250,
+     "book": "DraftKings",
+     "novig_pct": 68.7,
+     "model_pct": 69.2
+    },
+    {
+     "side": "home",
+     "label": "Chicago Blackhawks ML",
+     "line": null,
+     "price_american": 210,
+     "book": "Bovada",
+     "novig_pct": 31.3,
+     "model_pct": 30.8
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892823-spread",
+   "sport": "NHL",
+   "market": "spread",
+   "logged_at_ct": "2026-11-29T09:34:03-06:00",
+   "snapshot_at_ct": "2026-11-29T09:34:03-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-29",
+   "kick_utc": "2026-11-29T19:10:00Z",
+   "matchup": "Minnesota Wild at Chicago Blackhawks",
+   "away": "Minnesota Wild",
+   "home": "Chicago Blackhawks",
+   "espn_event_id": "401892823",
+   "espn_home_id": "4",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Minnesota Wild -1.5",
+     "line": -1.5,
+     "price_american": 105,
+     "book": "DraftKings",
+     "novig_pct": 46.8,
+     "model_pct": 46.5
+    },
+    {
+     "side": "home",
+     "label": "Chicago Blackhawks +1.5",
+     "line": 1.5,
+     "price_american": -125,
+     "book": "DraftKings",
+     "novig_pct": 53.2,
+     "model_pct": 53.5
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892823-total",
+   "sport": "NHL",
+   "market": "total",
+   "logged_at_ct": "2026-11-29T09:34:03-06:00",
+   "snapshot_at_ct": "2026-11-29T09:34:03-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-29",
+   "kick_utc": "2026-11-29T19:10:00Z",
+   "matchup": "Minnesota Wild at Chicago Blackhawks",
+   "away": "Minnesota Wild",
+   "home": "Chicago Blackhawks",
+   "espn_event_id": "401892823",
+   "espn_home_id": "4",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "over",
+     "label": "Over 6",
+     "line": 6.0,
+     "price_american": -108,
+     "book": "Bovada",
+     "novig_pct": 49.9,
+     "model_pct": null
+    },
+    {
+     "side": "under",
+     "label": "Under 6",
+     "line": 6.0,
+     "price_american": -112,
+     "book": "Bovada",
+     "novig_pct": 50.1,
+     "model_pct": null
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892824-ml",
+   "sport": "NHL",
+   "market": "ml",
+   "logged_at_ct": "2026-11-29T09:34:03-06:00",
+   "snapshot_at_ct": "2026-11-29T09:34:03-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-29",
+   "kick_utc": "2026-11-29T22:00:00Z",
+   "matchup": "Vancouver Canucks at Boston Bruins",
+   "away": "Vancouver Canucks",
+   "home": "Boston Bruins",
+   "espn_event_id": "401892824",
+   "espn_home_id": "1",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Vancouver Canucks ML",
+     "line": null,
+     "price_american": 250,
+     "book": "Bovada",
+     "novig_pct": 27.7,
+     "model_pct": 27.6
+    },
+    {
+     "side": "home",
+     "label": "Boston Bruins ML",
+     "line": null,
+     "price_american": -298,
+     "book": "DraftKings",
+     "novig_pct": 72.3,
+     "model_pct": 72.4
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892824-spread",
+   "sport": "NHL",
+   "market": "spread",
+   "logged_at_ct": "2026-11-29T09:34:03-06:00",
+   "snapshot_at_ct": "2026-11-29T09:34:03-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-29",
+   "kick_utc": "2026-11-29T22:00:00Z",
+   "matchup": "Vancouver Canucks at Boston Bruins",
+   "away": "Vancouver Canucks",
+   "home": "Boston Bruins",
+   "espn_event_id": "401892824",
+   "espn_home_id": "1",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Vancouver Canucks +1.5",
+     "line": 1.5,
+     "price_american": 102,
+     "book": "Bovada",
+     "novig_pct": 48.1,
+     "model_pct": 47.9
+    },
+    {
+     "side": "home",
+     "label": "Boston Bruins -1.5",
+     "line": -1.5,
+     "price_american": -118,
+     "book": "DraftKings",
+     "novig_pct": 51.9,
+     "model_pct": 52.1
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892824-total",
+   "sport": "NHL",
+   "market": "total",
+   "logged_at_ct": "2026-11-29T09:34:03-06:00",
+   "snapshot_at_ct": "2026-11-29T09:34:03-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-29",
+   "kick_utc": "2026-11-29T22:00:00Z",
+   "matchup": "Vancouver Canucks at Boston Bruins",
+   "away": "Vancouver Canucks",
+   "home": "Boston Bruins",
+   "espn_event_id": "401892824",
+   "espn_home_id": "1",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "over",
+     "label": "Over 6.5",
+     "line": 6.5,
+     "price_american": -108,
+     "book": "DraftKings",
+     "novig_pct": 49.8,
+     "model_pct": 49.5
+    },
+    {
+     "side": "under",
+     "label": "Under 6.5",
+     "line": 6.5,
+     "price_american": -112,
+     "book": "DraftKings",
+     "novig_pct": 50.2,
+     "model_pct": 50.5
+    }
+   ],
    "status": "open",
    "snapshots": []
   }
  ],
  "summary": {
   "NHL ml": {
-   "n": 309,
-   "model_fav_side_W_L": "180-125",
-   "brier_model": 0.2363,
-   "brier_market": 0.2359,
+   "n": 322,
+   "model_fav_side_W_L": "191-127",
+   "brier_model": 0.2343,
+   "brier_market": 0.234,
    "shown_basis": "novig",
-   "shown_side_W_L": "182-122"
+   "shown_side_W_L": "194-123"
   },
   "NHL spread": {
-   "n": 307,
-   "model_fav_side_W_L": "200-107",
-   "brier_model": 0.2204,
-   "brier_market": 0.2199,
+   "n": 319,
+   "model_fav_side_W_L": "209-110",
+   "brier_model": 0.2196,
+   "brier_market": 0.2192,
    "shown_basis": "novig",
-   "shown_side_W_L": "200-107"
+   "shown_side_W_L": "209-110"
   },
   "NHL total": {
-   "n": 206,
-   "model_fav_side_W_L": "104-97",
-   "brier_model": 0.2505,
-   "brier_market": 0.2502,
+   "n": 216,
+   "model_fav_side_W_L": "108-103",
+   "brier_model": 0.2508,
+   "brier_market": 0.2506,
    "shown_basis": "novig",
-   "shown_side_W_L": "101-96"
+   "shown_side_W_L": "105-102"
   },
   "MLB ml": {
    "n": 8,
