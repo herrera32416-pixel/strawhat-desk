@@ -1297,9 +1297,11 @@
    "side": "under",
    "lean": -1.57,
    "price": -110,
-   "status": "open",
+   "status": "W",
    "updated_ct": "2026-11-27T16:45-06:00",
-   "logged_ct": "2026-11-22T14:45-06:00"
+   "logged_ct": "2026-11-22T14:45-06:00",
+   "final_total": 52.0,
+   "units": 0.9090909090909091
   },
   {
    "espn_id": "401858316",
@@ -1310,9 +1312,11 @@
    "side": "under",
    "lean": -1.98,
    "price": -110,
-   "status": "open",
+   "status": "L",
    "updated_ct": "2026-11-27T16:45-06:00",
-   "logged_ct": "2026-11-22T14:45-06:00"
+   "logged_ct": "2026-11-22T14:45-06:00",
+   "final_total": 69.0,
+   "units": -1.0
   },
   {
    "espn_id": "401871062",
@@ -1323,9 +1327,11 @@
    "side": "under",
    "lean": -2.24,
    "price": -110,
-   "status": "open",
+   "status": "W",
    "updated_ct": "2026-11-27T16:45-06:00",
-   "logged_ct": "2026-11-22T14:45-06:00"
+   "logged_ct": "2026-11-22T14:45-06:00",
+   "final_total": 42.0,
+   "units": 0.9090909090909091
   },
   {
    "espn_id": "401862843",
@@ -1336,9 +1342,11 @@
    "side": "under",
    "lean": -1.54,
    "price": -110,
-   "status": "open",
+   "status": "W",
    "updated_ct": "2026-11-27T16:45-06:00",
-   "logged_ct": "2026-11-22T14:45-06:00"
+   "logged_ct": "2026-11-22T14:45-06:00",
+   "final_total": 31.0,
+   "units": 0.9090909090909091
   },
   {
    "espn_id": "401858542",
@@ -1349,9 +1357,11 @@
    "side": "under",
    "lean": -2.32,
    "price": -110,
-   "status": "open",
+   "status": "W",
    "updated_ct": "2026-11-27T16:45-06:00",
-   "logged_ct": "2026-11-22T14:45-06:00"
+   "logged_ct": "2026-11-22T14:45-06:00",
+   "final_total": 46.0,
+   "units": 0.9090909090909091
   },
   {
    "espn_id": "401860926",
@@ -1362,9 +1372,11 @@
    "side": "under",
    "lean": -4.01,
    "price": -110,
-   "status": "open",
+   "status": "W",
    "updated_ct": "2026-11-28T15:46-06:00",
-   "logged_ct": "2026-11-22T14:45-06:00"
+   "logged_ct": "2026-11-22T14:45-06:00",
+   "final_total": 77.0,
+   "units": 0.9090909090909091
   },
   {
    "espn_id": "401858538",
@@ -1375,9 +1387,11 @@
    "side": "under",
    "lean": -1.67,
    "price": -110,
-   "status": "open",
+   "status": "L",
    "updated_ct": "2026-11-28T15:46-06:00",
-   "logged_ct": "2026-11-22T14:45-06:00"
+   "logged_ct": "2026-11-22T14:45-06:00",
+   "final_total": 55.0,
+   "units": -1.0
   },
   {
    "espn_id": "401860928",
@@ -1388,9 +1402,11 @@
    "side": "under",
    "lean": -1.57,
    "price": -110,
-   "status": "open",
+   "status": "L",
    "updated_ct": "2026-11-28T15:46-06:00",
-   "logged_ct": "2026-11-22T14:45-06:00"
+   "logged_ct": "2026-11-22T14:45-06:00",
+   "final_total": 68.0,
+   "units": -1.0
   },
   {
    "espn_id": "401860927",
@@ -1401,9 +1417,11 @@
    "side": "under",
    "lean": -2.41,
    "price": -110,
-   "status": "open",
+   "status": "W",
    "updated_ct": "2026-11-28T15:46-06:00",
-   "logged_ct": "2026-11-22T14:45-06:00"
+   "logged_ct": "2026-11-22T14:45-06:00",
+   "final_total": 48.0,
+   "units": 0.9090909090909091
   },
   {
    "espn_id": "401862837",
@@ -1429,22 +1447,37 @@
    "side": "under",
    "lean": -1.6,
    "price": -110,
-   "status": "open",
+   "status": "L",
    "updated_ct": "2026-11-28T15:46-06:00",
-   "logged_ct": "2026-11-23T20:37-06:00"
+   "logged_ct": "2026-11-23T20:37-06:00",
+   "final_total": 96.0,
+   "units": -1.0
   },
   {
    "espn_id": "401858318",
    "game": "Wake Forest @ Miami",
    "kick_iso": "2026-12-05T11:00:00-06:00",
    "gameday": "2026-12-05",
-   "line": 57.5,
+   "line": 58.5,
    "side": "under",
-   "lean": -2.35,
+   "lean": -2.42,
    "price": -110,
    "status": "open",
-   "updated_ct": "2026-11-28T15:46-06:00",
+   "updated_ct": "2026-11-29T15:47-06:00",
    "logged_ct": "2026-11-28T15:46-06:00"
+  },
+  {
+   "espn_id": "401869532",
+   "game": "North Texas @ UTSA",
+   "kick_iso": "2026-12-05T19:00:00-06:00",
+   "gameday": "2026-12-05",
+   "line": 52.5,
+   "side": "under",
+   "lean": -3.02,
+   "price": -110,
+   "status": "open",
+   "updated_ct": "2026-11-29T15:47-06:00",
+   "logged_ct": "2026-11-29T15:47-06:00"
   }
  ]
 }
