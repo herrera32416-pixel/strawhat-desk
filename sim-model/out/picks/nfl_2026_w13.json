@@ -3,140 +3,9 @@
  "slate": "Sun Oct 11 + Mon Oct 12 2026 (nflverse week 5)",
  "sim_version": "v2 (less shrinkage, walk-forward margin/total stretch; Normal probs)",
  "sim_live": false,
- "lines": "2026-11-28T15:46:28-06:00 desk Odds API pull (no new credits spent); Bovada not in that pull, DraftKings used",
+ "lines": "2026-11-29T15:47:46-06:00 desk Odds API pull (no new credits spent); Bovada not in that pull, DraftKings used",
  "note": "PAPER. v2 still loses to the closing line in walk-forward tests; tier = size of sim-vs-market gap, NOT proven edge.",
  "games": [
-  {
-   "game_id": "2026_12_ATL_MIN",
-   "kickoff_utc": "2026-11-29T18:00:00Z",
-   "away": "ATL",
-   "home": "MIN",
-   "book": "bovada",
-   "qbs": {
-    "away": "Michael Penix Jr.",
-    "home": "Kirk Cousins",
-    "espn_qb_injuries": {
-     "ATL": [
-      "Jack Strand Out"
-     ],
-     "MIN": [
-      "Carson Wentz Out",
-      "Max Brosmer Out"
-     ]
-    }
-   },
-   "sim": {
-    "home_pts": 21.8,
-    "away_pts": 18.8,
-    "margin": 3.1,
-    "total": 40.6
-   },
-   "markets": [
-    {
-     "market": "ml",
-     "pick": "ATL ML",
-     "price": 260,
-     "sim_pct": 40.7,
-     "market_pct": 26.7,
-     "gap_pts": 14.0,
-     "tier": "A",
-     "status": "paper"
-    },
-    {
-     "market": "spread",
-     "pick": "ATL +6.5",
-     "price": -105,
-     "sim_pct": 60.4,
-     "market_pct": 48.9,
-     "gap_pts": 11.5,
-     "tier": "A",
-     "status": "paper"
-    },
-    {
-     "market": "total",
-     "pick": "Under 41.5",
-     "price": -110,
-     "sim_pct": 52.7,
-     "market_pct": 50.0,
-     "gap_pts": 2.7,
-     "tier": "C",
-     "status": "paper",
-     "v3_line_error_model": {
-      "over_price": -110,
-      "under_price": -110,
-      "pred_total_minus_line": 1.76,
-      "over_pct": 55.3,
-      "note": "v3.1 research model (trained with archived forecasts 2022+; forecast-weather walk-forward 2022-25: LL 0.6905 vs close 0.6932, +4.2% ROI at 4+ pts) - paper"
-     }
-    }
-   ],
-   "weather": null,
-   "news_delta_flags": [],
-   "matchup_note": "matchup note unavailable (tendency features not built in this run)"
-  },
-  {
-   "game_id": "2026_12_BAL_HOU",
-   "kickoff_utc": "2026-11-29T18:00:00Z",
-   "away": "BAL",
-   "home": "HOU",
-   "book": "bovada",
-   "qbs": {
-    "away": "Jacoby Brissett",
-    "home": "C.J. Stroud",
-    "espn_qb_injuries": {
-     "BAL": [],
-     "HOU": []
-    }
-   },
-   "sim": {
-    "home_pts": 26.4,
-    "away_pts": 19.8,
-    "margin": 6.6,
-    "total": 46.1
-   },
-   "markets": [
-    {
-     "market": "ml",
-     "pick": "BAL ML",
-     "price": 250,
-     "sim_pct": 30.6,
-     "market_pct": 27.6,
-     "gap_pts": 3.0,
-     "tier": "C",
-     "status": "paper"
-    },
-    {
-     "market": "spread",
-     "pick": "BAL +6.5",
-     "price": -108,
-     "sim_pct": 49.6,
-     "market_pct": 49.6,
-     "gap_pts": 0.1,
-     "tier": "none",
-     "status": "paper"
-    },
-    {
-     "market": "total",
-     "pick": "Under 47.5",
-     "price": -112,
-     "sim_pct": 54.0,
-     "market_pct": 50.4,
-     "gap_pts": 3.6,
-     "tier": "C",
-     "status": "paper",
-     "v3_line_error_model": {
-      "over_price": -108,
-      "under_price": -112,
-      "pred_total_minus_line": 2.81,
-      "over_pct": 58.5,
-      "note": "v3.1 research model (trained with archived forecasts 2022+; forecast-weather walk-forward 2022-25: LL 0.6905 vs close 0.6932, +4.2% ROI at 4+ pts) - paper"
-     }
-    }
-   ],
-   "weather": null,
-   "news_delta_flags": [],
-   "matchup_note": "matchup note unavailable (tendency features not built in this run)"
-  },
   {
    "game_id": "2026_12_CAR_TB",
    "kickoff_utc": "2026-12-01T01:15:00Z",
@@ -153,17 +22,17 @@
    },
    "sim": {
     "home_pts": 23.4,
-    "away_pts": 20.8,
-    "margin": 2.6,
-    "total": 44.2
+    "away_pts": 20.7,
+    "margin": 2.7,
+    "total": 44.1
    },
    "markets": [
     {
      "market": "ml",
      "pick": "CAR ML",
-     "price": 143,
-     "sim_pct": 42.0,
-     "market_pct": 39.6,
+     "price": 145,
+     "sim_pct": 41.7,
+     "market_pct": 39.3,
      "gap_pts": 2.4,
      "tier": "C",
      "status": "paper"
@@ -171,10 +40,10 @@
     {
      "market": "spread",
      "pick": "CAR +3",
-     "price": -112,
-     "sim_pct": 51.1,
-     "market_pct": 50.4,
-     "gap_pts": 0.7,
+     "price": -108,
+     "sim_pct": 50.8,
+     "market_pct": 49.6,
+     "gap_pts": 1.3,
      "tier": "none",
      "status": "paper"
     },
@@ -182,9 +51,9 @@
      "market": "total",
      "pick": "Over 44",
      "price": -108,
-     "sim_pct": 50.5,
+     "sim_pct": 50.3,
      "market_pct": 49.6,
-     "gap_pts": 0.9,
+     "gap_pts": 0.7,
      "tier": "none",
      "status": "paper",
      "v3_line_error_model": {
@@ -215,44 +84,44 @@
     }
    },
    "sim": {
-    "home_pts": 23.6,
+    "home_pts": 23.5,
     "away_pts": 21.5,
     "margin": 2.0,
-    "total": 45.1
+    "total": 45.0
    },
    "markets": [
     {
      "market": "ml",
      "pick": "LV ML",
-     "price": 195,
-     "sim_pct": 43.8,
-     "market_pct": 32.6,
-     "gap_pts": 11.2,
+     "price": 205,
+     "sim_pct": 43.9,
+     "market_pct": 31.6,
+     "gap_pts": 12.3,
      "tier": "A",
      "status": "paper"
     },
     {
      "market": "spread",
-     "pick": "LV +5",
+     "pick": "LV +6",
      "price": -112,
-     "sim_pct": 59.0,
+     "sim_pct": 62.0,
      "market_pct": 50.4,
-     "gap_pts": 8.5,
+     "gap_pts": 11.6,
      "tier": "A",
      "status": "paper"
     },
     {
      "market": "total",
-     "pick": "Over 39",
-     "price": -110,
-     "sim_pct": 67.5,
-     "market_pct": 50.0,
-     "gap_pts": 17.5,
+     "pick": "Over 38.5",
+     "price": -108,
+     "sim_pct": 68.4,
+     "market_pct": 49.6,
+     "gap_pts": 18.8,
      "tier": "A",
      "status": "paper",
      "v3_line_error_model": {
-      "over_price": -110,
-      "under_price": -110,
+      "over_price": -108,
+      "under_price": -112,
       "pred_total_minus_line": 1.94,
       "over_pct": 55.9,
       "note": "v3.1 research model (trained with archived forecasts 2022+; forecast-weather walk-forward 2022-25: LL 0.6905 vs close 0.6932, +4.2% ROI at 4+ pts) - paper"
@@ -265,7 +134,7 @@
   },
   {
    "game_id": "2026_12_NE_LAC",
-   "kickoff_utc": "2026-11-29T21:05:00Z",
+   "kickoff_utc": "2026-11-29T21:05:27Z",
    "away": "NE",
    "home": "LAC",
    "book": "bovada",
@@ -282,7 +151,7 @@
     }
    },
    "sim": {
-    "home_pts": 18.5,
+    "home_pts": 18.6,
     "away_pts": 28.5,
     "margin": -10.0,
     "total": 47.1
@@ -291,36 +160,36 @@
     {
      "market": "ml",
      "pick": "NE ML",
-     "price": -155,
-     "sim_pct": 77.8,
-     "market_pct": 58.5,
-     "gap_pts": 19.3,
+     "price": -145,
+     "sim_pct": 77.7,
+     "market_pct": 55.4,
+     "gap_pts": 22.3,
      "tier": "A",
      "status": "paper"
     },
     {
      "market": "spread",
-     "pick": "NE -3",
-     "price": -103,
-     "sim_pct": 70.4,
-     "market_pct": 48.5,
-     "gap_pts": 21.9,
+     "pick": "NE -2",
+     "price": -115,
+     "sim_pct": 72.8,
+     "market_pct": 50.0,
+     "gap_pts": 22.8,
      "tier": "A",
      "status": "paper"
     },
     {
      "market": "total",
-     "pick": "Over 35.5",
-     "price": -112,
-     "sim_pct": 80.3,
-     "market_pct": 50.4,
-     "gap_pts": 29.9,
+     "pick": "Over 39",
+     "price": -115,
+     "sim_pct": 72.4,
+     "market_pct": 50.0,
+     "gap_pts": 22.4,
      "tier": "A",
      "status": "paper",
      "v3_line_error_model": {
-      "over_price": -112,
-      "under_price": -108,
-      "pred_total_minus_line": 0.99,
+      "over_price": -115,
+      "under_price": -115,
+      "pred_total_minus_line": 1.0,
       "over_pct": 53.0,
       "note": "v3.1 research model (trained with archived forecasts 2022+; forecast-weather walk-forward 2022-25: LL 0.6905 vs close 0.6932, +4.2% ROI at 4+ pts) - paper"
      }
@@ -328,213 +197,13 @@
    ],
    "weather": null,
    "news_delta_flags": [
-    "QB-CHANGE NE: starter Drake Maye vs recent starter (QB adj +0.20 EPA/db). Sim vs line on NE's side: +7.0 pts"
+    "QB-CHANGE NE: starter Drake Maye vs recent starter (QB adj +0.20 EPA/db). Sim vs line on NE's side: +8.0 pts"
    ],
-   "matchup_note": "matchup note unavailable (tendency features not built in this run)"
-  },
-  {
-   "game_id": "2026_12_NO_CIN",
-   "kickoff_utc": "2026-11-29T18:00:00Z",
-   "away": "NO",
-   "home": "CIN",
-   "book": "bovada",
-   "qbs": {
-    "away": "Tyler Shough",
-    "home": "Joe Burrow",
-    "espn_qb_injuries": {
-     "NO": [
-      "Zach Wilson Out"
-     ],
-     "CIN": []
-    }
-   },
-   "sim": {
-    "home_pts": 30.0,
-    "away_pts": 19.4,
-    "margin": 10.6,
-    "total": 49.3
-   },
-   "markets": [
-    {
-     "market": "ml",
-     "pick": "NO ML",
-     "price": 400,
-     "sim_pct": 20.9,
-     "market_pct": 19.2,
-     "gap_pts": 1.7,
-     "tier": "none",
-     "status": "paper"
-    },
-    {
-     "market": "spread",
-     "pick": "CIN -9",
-     "price": -112,
-     "sim_pct": 54.8,
-     "market_pct": 50.4,
-     "gap_pts": 4.4,
-     "tier": "C",
-     "status": "paper"
-    },
-    {
-     "market": "total",
-     "pick": "Over 48.5",
-     "price": -108,
-     "sim_pct": 52.4,
-     "market_pct": 49.6,
-     "gap_pts": 2.9,
-     "tier": "C",
-     "status": "paper",
-     "v3_line_error_model": {
-      "over_price": -108,
-      "under_price": -112,
-      "pred_total_minus_line": 2.8,
-      "over_pct": 58.4,
-      "note": "v3.1 research model (trained with archived forecasts 2022+; forecast-weather walk-forward 2022-25: LL 0.6905 vs close 0.6932, +4.2% ROI at 4+ pts) - paper"
-     }
-    }
-   ],
-   "weather": null,
-   "news_delta_flags": [],
-   "matchup_note": "matchup note unavailable (tendency features not built in this run)"
-  },
-  {
-   "game_id": "2026_12_NYG_IND",
-   "kickoff_utc": "2026-11-29T18:00:00Z",
-   "away": "NYG",
-   "home": "IND",
-   "book": "bovada",
-   "qbs": {
-    "away": "J.J. McCarthy",
-    "home": "Anthony Richardson",
-    "espn_qb_injuries": {
-     "NYG": [],
-     "IND": [
-      "Shane Buechele Out"
-     ]
-    }
-   },
-   "sim": {
-    "home_pts": 20.6,
-    "away_pts": 23.4,
-    "margin": -2.8,
-    "total": 43.9
-   },
-   "markets": [
-    {
-     "market": "ml",
-     "pick": "IND ML",
-     "price": 215,
-     "sim_pct": 41.5,
-     "market_pct": 30.5,
-     "gap_pts": 10.9,
-     "tier": "A",
-     "status": "paper"
-    },
-    {
-     "market": "spread",
-     "pick": "IND +5",
-     "price": -108,
-     "sim_pct": 56.6,
-     "market_pct": 49.6,
-     "gap_pts": 7.1,
-     "tier": "B",
-     "status": "paper"
-    },
-    {
-     "market": "total",
-     "pick": "Over 42",
-     "price": -108,
-     "sim_pct": 55.7,
-     "market_pct": 49.6,
-     "gap_pts": 6.1,
-     "tier": "B",
-     "status": "paper",
-     "v3_line_error_model": {
-      "over_price": -108,
-      "under_price": -112,
-      "pred_total_minus_line": 2.07,
-      "over_pct": 56.3,
-      "note": "v3.1 research model (trained with archived forecasts 2022+; forecast-weather walk-forward 2022-25: LL 0.6905 vs close 0.6932, +4.2% ROI at 4+ pts) - paper"
-     }
-    }
-   ],
-   "weather": null,
-   "news_delta_flags": [
-    "QB-CHANGE IND: starter Anthony Richardson vs recent starter (QB adj -0.03 EPA/db). Sim vs line on IND's side: +2.2 pts"
-   ],
-   "matchup_note": "matchup note unavailable (tendency features not built in this run)"
-  },
-  {
-   "game_id": "2026_12_NYJ_MIA",
-   "kickoff_utc": "2026-11-29T18:00:00Z",
-   "away": "NYJ",
-   "home": "MIA",
-   "book": "bovada",
-   "qbs": {
-    "away": "Geno Smith",
-    "home": "Kyle McCord",
-    "espn_qb_injuries": {
-     "NYJ": [],
-     "MIA": []
-    }
-   },
-   "sim": {
-    "home_pts": 21.5,
-    "away_pts": 22.8,
-    "margin": -1.3,
-    "total": 44.3
-   },
-   "markets": [
-    {
-     "market": "ml",
-     "pick": "MIA ML",
-     "price": 200,
-     "sim_pct": 46.0,
-     "market_pct": 32.1,
-     "gap_pts": 13.9,
-     "tier": "A",
-     "status": "paper"
-    },
-    {
-     "market": "spread",
-     "pick": "MIA +5.5",
-     "price": -108,
-     "sim_pct": 62.6,
-     "market_pct": 49.6,
-     "gap_pts": 13.0,
-     "tier": "A",
-     "status": "paper"
-    },
-    {
-     "market": "total",
-     "pick": "Over 40",
-     "price": -110,
-     "sim_pct": 62.3,
-     "market_pct": 50.0,
-     "gap_pts": 12.3,
-     "tier": "A",
-     "status": "paper",
-     "v3_line_error_model": {
-      "over_price": -110,
-      "under_price": -110,
-      "pred_total_minus_line": 0.04,
-      "over_pct": 50.1,
-      "note": "v3.1 research model (trained with archived forecasts 2022+; forecast-weather walk-forward 2022-25: LL 0.6905 vs close 0.6932, +4.2% ROI at 4+ pts) - paper"
-     }
-    }
-   ],
-   "weather": {
-    "wind_mph": 7.2,
-    "gust_mph": 15.4,
-    "temp_f": 77,
-    "precip_prob": 3
-   },
-   "news_delta_flags": [],
    "matchup_note": "matchup note unavailable (tendency features not built in this run)"
   },
   {
    "game_id": "2026_12_SEA_SF",
-   "kickoff_utc": "2026-11-29T21:25:00Z",
+   "kickoff_utc": "2026-11-29T21:25:36Z",
    "away": "SEA",
    "home": "SF",
    "book": "bovada",
@@ -551,127 +220,59 @@
     }
    },
    "sim": {
-    "home_pts": 23.4,
+    "home_pts": 23.2,
     "away_pts": 22.2,
-    "margin": 1.3,
-    "total": 45.6
+    "margin": 1.0,
+    "total": 45.5
    },
    "markets": [
     {
      "market": "ml",
-     "pick": "SF ML",
-     "price": 102,
-     "sim_pct": 53.8,
-     "market_pct": 47.4,
-     "gap_pts": 6.4,
-     "tier": "B",
+     "pick": "SEA ML",
+     "price": 110,
+     "sim_pct": 46.9,
+     "market_pct": 44.6,
+     "gap_pts": 2.4,
+     "tier": "C",
      "status": "paper"
     },
     {
      "market": "spread",
-     "pick": "SF +1.5",
-     "price": -112,
-     "sim_pct": 58.3,
-     "market_pct": 50.4,
-     "gap_pts": 7.9,
-     "tier": "B",
+     "pick": "SEA +2.5",
+     "price": -115,
+     "sim_pct": 54.6,
+     "market_pct": 50.0,
+     "gap_pts": 4.6,
+     "tier": "C",
      "status": "paper"
     },
     {
      "market": "total",
-     "pick": "Over 42",
-     "price": -108,
-     "sim_pct": 60.5,
-     "market_pct": 49.6,
-     "gap_pts": 11.0,
+     "pick": "Over 37",
+     "price": -115,
+     "sim_pct": 73.4,
+     "market_pct": 50.0,
+     "gap_pts": 23.4,
      "tier": "A",
      "status": "paper",
      "v3_line_error_model": {
-      "over_price": -108,
-      "under_price": -112,
-      "pred_total_minus_line": 1.22,
-      "over_pct": 53.7,
+      "over_price": -115,
+      "under_price": -115,
+      "pred_total_minus_line": 1.2,
+      "over_pct": 53.6,
       "note": "v3.1 research model (trained with archived forecasts 2022+; forecast-weather walk-forward 2022-25: LL 0.6905 vs close 0.6932, +4.2% ROI at 4+ pts) - paper"
      }
     }
    ],
    "weather": null,
    "news_delta_flags": [
-    "QB-CHANGE SF: starter Mac Jones vs recent starter (QB adj -0.18 EPA/db). Sim vs line on SF's side: +2.8 pts"
+    "QB-CHANGE SF: starter Mac Jones vs recent starter (QB adj -0.18 EPA/db). Sim vs line on SF's side: -1.5 pts"
    ],
-   "matchup_note": "matchup note unavailable (tendency features not built in this run)"
-  },
-  {
-   "game_id": "2026_12_TEN_JAX",
-   "kickoff_utc": "2026-11-29T18:00:00Z",
-   "away": "TEN",
-   "home": "JAX",
-   "book": "bovada",
-   "qbs": {
-    "away": "Cam Ward",
-    "home": "Trevor Lawrence",
-    "espn_qb_injuries": {
-     "TEN": [],
-     "JAX": []
-    }
-   },
-   "sim": {
-    "home_pts": 31.4,
-    "away_pts": 16.2,
-    "margin": 15.3,
-    "total": 47.6
-   },
-   "markets": [
-    {
-     "market": "ml",
-     "pick": "JAX ML",
-     "price": -1000,
-     "sim_pct": 87.9,
-     "market_pct": 87.2,
-     "gap_pts": 0.7,
-     "tier": "none",
-     "status": "paper"
-    },
-    {
-     "market": "spread",
-     "pick": "JAX -14",
-     "price": -105,
-     "sim_pct": 53.9,
-     "market_pct": 48.9,
-     "gap_pts": 5.0,
-     "tier": "C",
-     "status": "paper"
-    },
-    {
-     "market": "total",
-     "pick": "Under 48",
-     "price": -108,
-     "sim_pct": 51.2,
-     "market_pct": 49.6,
-     "gap_pts": 1.6,
-     "tier": "none",
-     "status": "paper",
-     "v3_line_error_model": {
-      "over_price": -112,
-      "under_price": -108,
-      "pred_total_minus_line": 1.09,
-      "over_pct": 53.3,
-      "note": "v3.1 research model (trained with archived forecasts 2022+; forecast-weather walk-forward 2022-25: LL 0.6905 vs close 0.6932, +4.2% ROI at 4+ pts) - paper"
-     }
-    }
-   ],
-   "weather": {
-    "wind_mph": 3.3,
-    "gust_mph": 12.8,
-    "temp_f": 67,
-    "precip_prob": 1
-   },
-   "news_delta_flags": [],
    "matchup_note": "matchup note unavailable (tendency features not built in this run)"
   },
   {
    "game_id": "2026_12_WAS_ARI",
-   "kickoff_utc": "2026-11-29T21:25:00Z",
+   "kickoff_utc": "2026-11-29T21:25:24Z",
    "away": "WAS",
    "home": "ARI",
    "book": "bovada",
@@ -689,46 +290,46 @@
     }
    },
    "sim": {
-    "home_pts": 21.3,
-    "away_pts": 24.0,
-    "margin": -2.8,
-    "total": 45.3
+    "home_pts": 21.4,
+    "away_pts": 24.1,
+    "margin": -2.7,
+    "total": 45.4
    },
    "markets": [
     {
      "market": "ml",
      "pick": "ARI ML",
-     "price": 265,
-     "sim_pct": 41.5,
-     "market_pct": 26.3,
-     "gap_pts": 15.2,
+     "price": 230,
+     "sim_pct": 41.8,
+     "market_pct": 28.4,
+     "gap_pts": 13.4,
      "tier": "A",
      "status": "paper"
     },
     {
      "market": "spread",
      "pick": "ARI +6.5",
-     "price": -108,
-     "sim_pct": 61.2,
-     "market_pct": 49.6,
-     "gap_pts": 11.6,
+     "price": -115,
+     "sim_pct": 61.4,
+     "market_pct": 50.0,
+     "gap_pts": 11.4,
      "tier": "A",
      "status": "paper"
     },
     {
      "market": "total",
-     "pick": "Over 41.5",
-     "price": -112,
-     "sim_pct": 61.0,
-     "market_pct": 50.4,
-     "gap_pts": 10.6,
+     "pick": "Over 35.5",
+     "price": -115,
+     "sim_pct": 76.8,
+     "market_pct": 50.0,
+     "gap_pts": 26.8,
      "tier": "A",
      "status": "paper",
      "v3_line_error_model": {
-      "over_price": -112,
-      "under_price": -108,
-      "pred_total_minus_line": 1.95,
-      "over_pct": 55.9,
+      "over_price": -115,
+      "under_price": -115,
+      "pred_total_minus_line": 1.93,
+      "over_pct": 55.8,
       "note": "v3.1 research model (trained with archived forecasts 2022+; forecast-weather walk-forward 2022-25: LL 0.6905 vs close 0.6932, +4.2% ROI at 4+ pts) - paper"
      }
     }
