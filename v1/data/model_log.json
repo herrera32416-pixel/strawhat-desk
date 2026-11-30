@@ -63608,8 +63608,15 @@
      "model_pct": 30.8
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Minnesota Wild 2 - Chicago Blackhawks 3",
+   "graded_at_ct": "2026-11-30T09:39:21-06:00",
+   "winner": "Chicago Blackhawks ML",
+   "model_brier": 0.4789,
+   "model_side_won": false,
+   "novig_brier": 0.472,
+   "novig_side_won": false
   },
   {
    "id": "nhl-401892823-spread",
@@ -63646,8 +63653,15 @@
      "model_pct": 53.5
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Minnesota Wild 2 - Chicago Blackhawks 3",
+   "graded_at_ct": "2026-11-30T09:39:21-06:00",
+   "winner": "Chicago Blackhawks +1.5",
+   "model_brier": 0.2162,
+   "model_side_won": true,
+   "novig_brier": 0.219,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892823-total",
@@ -63684,8 +63698,13 @@
      "model_pct": null
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Minnesota Wild 2 - Chicago Blackhawks 3",
+   "graded_at_ct": "2026-11-30T09:39:21-06:00",
+   "winner": "Under 6",
+   "novig_brier": 0.249,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892824-ml",
@@ -63722,8 +63741,15 @@
      "model_pct": 72.4
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Vancouver Canucks 3 - Boston Bruins 4",
+   "graded_at_ct": "2026-11-30T09:39:21-06:00",
+   "winner": "Boston Bruins ML",
+   "model_brier": 0.0762,
+   "model_side_won": true,
+   "novig_brier": 0.0767,
+   "novig_side_won": true
   },
   {
    "id": "nhl-401892824-spread",
@@ -63760,8 +63786,15 @@
      "model_pct": 52.1
     }
    ],
-   "status": "open",
-   "snapshots": []
+   "status": "graded",
+   "snapshots": [],
+   "score": "Vancouver Canucks 3 - Boston Bruins 4",
+   "graded_at_ct": "2026-11-30T09:39:21-06:00",
+   "winner": "Vancouver Canucks +1.5",
+   "model_brier": 0.2714,
+   "model_side_won": false,
+   "novig_brier": 0.2694,
+   "novig_side_won": false
   },
   {
    "id": "nhl-401892824-total",
@@ -63798,34 +63831,725 @@
      "model_pct": 50.5
     }
    ],
+   "status": "graded",
+   "snapshots": [],
+   "score": "Vancouver Canucks 3 - Boston Bruins 4",
+   "graded_at_ct": "2026-11-30T09:39:21-06:00",
+   "winner": "Over 6.5",
+   "model_brier": 0.255,
+   "model_side_won": false,
+   "novig_brier": 0.252,
+   "novig_side_won": false
+  },
+  {
+   "id": "nhl-401892825-ml",
+   "sport": "NHL",
+   "market": "ml",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-11-30T18:10:00Z",
+   "matchup": "Ottawa Senators at Nashville Predators",
+   "away": "Ottawa Senators",
+   "home": "Nashville Predators",
+   "espn_event_id": "401892825",
+   "espn_home_id": "27",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Ottawa Senators ML",
+     "line": null,
+     "price_american": -142,
+     "book": "DraftKings",
+     "novig_pct": 56.3,
+     "model_pct": 56.4
+    },
+    {
+     "side": "home",
+     "label": "Nashville Predators ML",
+     "line": null,
+     "price_american": 122,
+     "book": "Bovada",
+     "novig_pct": 43.7,
+     "model_pct": 43.6
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892825-spread",
+   "sport": "NHL",
+   "market": "spread",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-11-30T18:10:00Z",
+   "matchup": "Ottawa Senators at Nashville Predators",
+   "away": "Ottawa Senators",
+   "home": "Nashville Predators",
+   "espn_event_id": "401892825",
+   "espn_home_id": "27",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Ottawa Senators -1.5",
+     "line": -1.5,
+     "price_american": 185,
+     "book": "DraftKings",
+     "novig_pct": 33.7,
+     "model_pct": 33.8
+    },
+    {
+     "side": "home",
+     "label": "Nashville Predators +1.5",
+     "line": 1.5,
+     "price_american": -220,
+     "book": "Bovada",
+     "novig_pct": 66.3,
+     "model_pct": 66.2
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892825-total",
+   "sport": "NHL",
+   "market": "total",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-11-30T18:10:00Z",
+   "matchup": "Ottawa Senators at Nashville Predators",
+   "away": "Ottawa Senators",
+   "home": "Nashville Predators",
+   "espn_event_id": "401892825",
+   "espn_home_id": "27",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "over",
+     "label": "Over 5.5",
+     "line": 5.5,
+     "price_american": -130,
+     "book": "DraftKings",
+     "novig_pct": 53.3,
+     "model_pct": 52.6
+    },
+    {
+     "side": "under",
+     "label": "Under 5.5",
+     "line": 5.5,
+     "price_american": 110,
+     "book": "DraftKings",
+     "novig_pct": 46.7,
+     "model_pct": 47.4
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892826-ml",
+   "sport": "NHL",
+   "market": "ml",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T00:09:00Z",
+   "matchup": "Carolina Hurricanes at New York Rangers",
+   "away": "Carolina Hurricanes",
+   "home": "New York Rangers",
+   "espn_event_id": "401892826",
+   "espn_home_id": "13",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Carolina Hurricanes ML",
+     "line": null,
+     "price_american": -205,
+     "book": "DraftKings",
+     "novig_pct": 64.7,
+     "model_pct": 65.5
+    },
+    {
+     "side": "home",
+     "label": "New York Rangers ML",
+     "line": null,
+     "price_american": 178,
+     "book": "Bovada",
+     "novig_pct": 35.3,
+     "model_pct": 34.5
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892826-spread",
+   "sport": "NHL",
+   "market": "spread",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T00:09:00Z",
+   "matchup": "Carolina Hurricanes at New York Rangers",
+   "away": "Carolina Hurricanes",
+   "home": "New York Rangers",
+   "espn_event_id": "401892826",
+   "espn_home_id": "13",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Carolina Hurricanes -1.5",
+     "line": -1.5,
+     "price_american": 125,
+     "book": "Bovada",
+     "novig_pct": 42.8,
+     "model_pct": 43.1
+    },
+    {
+     "side": "home",
+     "label": "New York Rangers +1.5",
+     "line": 1.5,
+     "price_american": -145,
+     "book": "Bovada",
+     "novig_pct": 57.2,
+     "model_pct": 56.9
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892826-total",
+   "sport": "NHL",
+   "market": "total",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T00:09:00Z",
+   "matchup": "Carolina Hurricanes at New York Rangers",
+   "away": "Carolina Hurricanes",
+   "home": "New York Rangers",
+   "espn_event_id": "401892826",
+   "espn_home_id": "13",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "over",
+     "label": "Over 6",
+     "line": 6.0,
+     "price_american": -117,
+     "book": "Bovada",
+     "novig_pct": 51.7,
+     "model_pct": null
+    },
+    {
+     "side": "under",
+     "label": "Under 6",
+     "line": 6.0,
+     "price_american": -103,
+     "book": "Bovada",
+     "novig_pct": 48.3,
+     "model_pct": null
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892827-ml",
+   "sport": "NHL",
+   "market": "ml",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T00:10:00Z",
+   "matchup": "Columbus Blue Jackets at Pittsburgh Penguins",
+   "away": "Columbus Blue Jackets",
+   "home": "Pittsburgh Penguins",
+   "espn_event_id": "401892827",
+   "espn_home_id": "16",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Columbus Blue Jackets ML",
+     "line": null,
+     "price_american": -102,
+     "book": "DraftKings",
+     "novig_pct": 48.9,
+     "model_pct": 49.3
+    },
+    {
+     "side": "home",
+     "label": "Pittsburgh Penguins ML",
+     "line": null,
+     "price_american": -112,
+     "book": "Bovada",
+     "novig_pct": 51.1,
+     "model_pct": 50.7
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892827-spread",
+   "sport": "NHL",
+   "market": "spread",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T00:10:00Z",
+   "matchup": "Columbus Blue Jackets at Pittsburgh Penguins",
+   "away": "Columbus Blue Jackets",
+   "home": "Pittsburgh Penguins",
+   "espn_event_id": "401892827",
+   "espn_home_id": "16",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Columbus Blue Jackets +1.5",
+     "line": 1.5,
+     "price_american": -258,
+     "book": "DraftKings",
+     "novig_pct": 68.7,
+     "model_pct": 69.7
+    },
+    {
+     "side": "home",
+     "label": "Pittsburgh Penguins -1.5",
+     "line": -1.5,
+     "price_american": 215,
+     "book": "Bovada",
+     "novig_pct": 31.3,
+     "model_pct": 30.3
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892827-total",
+   "sport": "NHL",
+   "market": "total",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T00:10:00Z",
+   "matchup": "Columbus Blue Jackets at Pittsburgh Penguins",
+   "away": "Columbus Blue Jackets",
+   "home": "Pittsburgh Penguins",
+   "espn_event_id": "401892827",
+   "espn_home_id": "16",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "over",
+     "label": "Over 6.5",
+     "line": 6.5,
+     "price_american": 102,
+     "book": "DraftKings",
+     "novig_pct": 47.1,
+     "model_pct": 46.9
+    },
+    {
+     "side": "under",
+     "label": "Under 6.5",
+     "line": 6.5,
+     "price_american": -122,
+     "book": "DraftKings",
+     "novig_pct": 52.9,
+     "model_pct": 53.1
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892828-ml",
+   "sport": "NHL",
+   "market": "ml",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T00:39:00Z",
+   "matchup": "Philadelphia Flyers at Toronto Maple Leafs",
+   "away": "Philadelphia Flyers",
+   "home": "Toronto Maple Leafs",
+   "espn_event_id": "401892828",
+   "espn_home_id": "21",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Philadelphia Flyers ML",
+     "line": null,
+     "price_american": 115,
+     "book": "Bovada",
+     "novig_pct": 44.8,
+     "model_pct": 44.8
+    },
+    {
+     "side": "home",
+     "label": "Toronto Maple Leafs ML",
+     "line": null,
+     "price_american": -135,
+     "book": "DraftKings",
+     "novig_pct": 55.2,
+     "model_pct": 55.2
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892828-spread",
+   "sport": "NHL",
+   "market": "spread",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T00:39:00Z",
+   "matchup": "Philadelphia Flyers at Toronto Maple Leafs",
+   "away": "Philadelphia Flyers",
+   "home": "Toronto Maple Leafs",
+   "espn_event_id": "401892828",
+   "espn_home_id": "21",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Philadelphia Flyers +1.5",
+     "line": 1.5,
+     "price_american": -225,
+     "book": "DraftKings",
+     "novig_pct": 66.0,
+     "model_pct": 67.0
+    },
+    {
+     "side": "home",
+     "label": "Toronto Maple Leafs -1.5",
+     "line": -1.5,
+     "price_american": 190,
+     "book": "Bovada",
+     "novig_pct": 34.0,
+     "model_pct": 33.0
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892828-total",
+   "sport": "NHL",
+   "market": "total",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T00:39:00Z",
+   "matchup": "Philadelphia Flyers at Toronto Maple Leafs",
+   "away": "Philadelphia Flyers",
+   "home": "Toronto Maple Leafs",
+   "espn_event_id": "401892828",
+   "espn_home_id": "21",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "over",
+     "label": "Over 6",
+     "line": 6.0,
+     "price_american": -112,
+     "book": "Bovada",
+     "novig_pct": 51.2,
+     "model_pct": null
+    },
+    {
+     "side": "under",
+     "label": "Under 6",
+     "line": 6.0,
+     "price_american": -108,
+     "book": "Bovada",
+     "novig_pct": 48.8,
+     "model_pct": null
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892829-ml",
+   "sport": "NHL",
+   "market": "ml",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T00:40:00Z",
+   "matchup": "Chicago Blackhawks at Winnipeg Jets",
+   "away": "Chicago Blackhawks",
+   "home": "Winnipeg Jets",
+   "espn_event_id": "401892829",
+   "espn_home_id": "28",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Chicago Blackhawks ML",
+     "line": null,
+     "price_american": 235,
+     "book": "Bovada",
+     "novig_pct": 29.3,
+     "model_pct": 28.9
+    },
+    {
+     "side": "home",
+     "label": "Winnipeg Jets ML",
+     "line": null,
+     "price_american": -285,
+     "book": "DraftKings",
+     "novig_pct": 70.7,
+     "model_pct": 71.1
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892829-spread",
+   "sport": "NHL",
+   "market": "spread",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T00:40:00Z",
+   "matchup": "Chicago Blackhawks at Winnipeg Jets",
+   "away": "Chicago Blackhawks",
+   "home": "Winnipeg Jets",
+   "espn_event_id": "401892829",
+   "espn_home_id": "28",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Chicago Blackhawks +1.5",
+     "line": 1.5,
+     "price_american": -105,
+     "book": "DraftKings",
+     "novig_pct": 50.0,
+     "model_pct": 50.0
+    },
+    {
+     "side": "home",
+     "label": "Winnipeg Jets -1.5",
+     "line": -1.5,
+     "price_american": -110,
+     "book": "Bovada",
+     "novig_pct": 50.0,
+     "model_pct": 50.0
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892829-total",
+   "sport": "NHL",
+   "market": "total",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T00:40:00Z",
+   "matchup": "Chicago Blackhawks at Winnipeg Jets",
+   "away": "Chicago Blackhawks",
+   "home": "Winnipeg Jets",
+   "espn_event_id": "401892829",
+   "espn_home_id": "28",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "over",
+     "label": "Over 6",
+     "line": 6.0,
+     "price_american": -120,
+     "book": "Bovada",
+     "novig_pct": 52.3,
+     "model_pct": null
+    },
+    {
+     "side": "under",
+     "label": "Under 6",
+     "line": 6.0,
+     "price_american": 100,
+     "book": "Bovada",
+     "novig_pct": 47.7,
+     "model_pct": null
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892830-ml",
+   "sport": "NHL",
+   "market": "ml",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T02:40:00Z",
+   "matchup": "Montréal Canadiens at Utah Mammoth",
+   "away": "Montréal Canadiens",
+   "home": "Utah Mammoth",
+   "espn_event_id": "401892830",
+   "espn_home_id": "129764",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Montréal Canadiens ML",
+     "line": null,
+     "price_american": -105,
+     "book": "Bovada",
+     "novig_pct": 49.6,
+     "model_pct": 49.1
+    },
+    {
+     "side": "home",
+     "label": "Utah Mammoth ML",
+     "line": null,
+     "price_american": -110,
+     "book": "DraftKings",
+     "novig_pct": 50.4,
+     "model_pct": 50.9
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892830-spread",
+   "sport": "NHL",
+   "market": "spread",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T02:40:00Z",
+   "matchup": "Montréal Canadiens at Utah Mammoth",
+   "away": "Montréal Canadiens",
+   "home": "Utah Mammoth",
+   "espn_event_id": "401892830",
+   "espn_home_id": "129764",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "away",
+     "label": "Montréal Canadiens +1.5",
+     "line": 1.5,
+     "price_american": -260,
+     "book": "Bovada",
+     "novig_pct": 69.5,
+     "model_pct": 69.3
+    },
+    {
+     "side": "home",
+     "label": "Utah Mammoth -1.5",
+     "line": -1.5,
+     "price_american": 220,
+     "book": "DraftKings",
+     "novig_pct": 30.5,
+     "model_pct": 30.7
+    }
+   ],
+   "status": "open",
+   "snapshots": []
+  },
+  {
+   "id": "nhl-401892830-total",
+   "sport": "NHL",
+   "market": "total",
+   "logged_at_ct": "2026-11-30T09:39:22-06:00",
+   "snapshot_at_ct": "2026-11-30T09:39:22-06:00",
+   "source": "paper.json board",
+   "slate_date_ct": "2026-11-30",
+   "kick_utc": "2026-12-01T02:40:00Z",
+   "matchup": "Montréal Canadiens at Utah Mammoth",
+   "away": "Montréal Canadiens",
+   "home": "Utah Mammoth",
+   "espn_event_id": "401892830",
+   "espn_home_id": "129764",
+   "model": "NHL xG model v1 (2023+ only, 0.5 xG + 0.5 goals, goalie, b2b) — research only",
+   "sides": [
+    {
+     "side": "over",
+     "label": "Over 6.5",
+     "line": 6.5,
+     "price_american": -112,
+     "book": "DraftKings",
+     "novig_pct": 50.4,
+     "model_pct": 50.5
+    },
+    {
+     "side": "under",
+     "label": "Under 6.5",
+     "line": 6.5,
+     "price_american": -108,
+     "book": "DraftKings",
+     "novig_pct": 49.6,
+     "model_pct": 49.5
+    }
+   ],
    "status": "open",
    "snapshots": []
   }
  ],
  "summary": {
   "NHL ml": {
-   "n": 322,
-   "model_fav_side_W_L": "191-127",
-   "brier_model": 0.2343,
-   "brier_market": 0.234,
+   "n": 324,
+   "model_fav_side_W_L": "192-128",
+   "brier_model": 0.2346,
+   "brier_market": 0.2342,
    "shown_basis": "novig",
-   "shown_side_W_L": "194-123"
+   "shown_side_W_L": "195-124"
   },
   "NHL spread": {
-   "n": 319,
-   "model_fav_side_W_L": "209-110",
-   "brier_model": 0.2196,
-   "brier_market": 0.2192,
+   "n": 321,
+   "model_fav_side_W_L": "210-111",
+   "brier_model": 0.2198,
+   "brier_market": 0.2193,
    "shown_basis": "novig",
-   "shown_side_W_L": "209-110"
+   "shown_side_W_L": "210-111"
   },
   "NHL total": {
-   "n": 216,
-   "model_fav_side_W_L": "108-103",
+   "n": 217,
+   "model_fav_side_W_L": "108-104",
    "brier_model": 0.2508,
    "brier_market": 0.2506,
    "shown_basis": "novig",
-   "shown_side_W_L": "105-102"
+   "shown_side_W_L": "105-103"
   },
   "MLB ml": {
    "n": 8,
