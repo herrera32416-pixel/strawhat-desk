@@ -1397,7 +1397,7 @@
       "score_source": "ESPN scoreboard event 401892811 (STATUS_FINAL)"
     }
   ],
-  "updated_at_ct": "2026-11-30T09:39:22-06:00",
+  "updated_at_ct": "2026-12-01T09:41:51-06:00",
   "model": {
     "name": "market + w·(FPI − market); NFL w=0 since 2026-10-04 (FPI history may be post-game, refit pending), CFB 0",
     "source": "betbot-revamp/research/upgrades-2026-10 u3_blend open|blend:fpi mean weekly weight; FINAL_REPORT 2026-10-02: every sport stays on paper",
