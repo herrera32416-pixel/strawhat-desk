@@ -375,12 +375,18 @@
               "goalie": "Daniil Tarasov",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-12-01T10:08:13-06:00",
+              "seen_time_ct": "2026-12-01T11:22:48-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
-            "away": null
+            "away": {
+              "goalie": "Devin Cooley",
+              "status": "Confirmed",
+              "source": "dailyfaceoff",
+              "seen_time_ct": "2026-12-01T11:22:48-06:00",
+              "file": "nhl_goalie_log.jsonl"
+            }
           },
-          "goalie_flag": "GOALIE UNCONFIRMED (away) — model uses the recent-starter mix / likely starter; re-check before puck drop",
+          "goalie_flag": "",
           "fair": {
             "lam_home": 2.973,
             "lam_away": 2.402,
@@ -388,15 +394,15 @@
             "source": "Poisson + draw inflation 1.50 + empty-net overlay + OT/SO (P home 0.524), solved to the market no-vig ML and total"
           },
           "nhl_model": {
-            "reg_goals_home": 3.01,
+            "reg_goals_home": 2.99,
             "reg_goals_away": 2.55,
-            "reg_tie_pct": 23.1,
+            "reg_tie_pct": 23.2,
             "b2b_home": 0,
             "b2b_away": 0,
             "goalie_home": "Daniil Tarasov (Confirmed)",
-            "goalie_away": "recent-starter mix (no log entry)",
+            "goalie_away": "Devin Cooley (Confirmed)",
             "gsax_pg_home": 0.07,
-            "gsax_pg_away": 0.04
+            "gsax_pg_away": 0.09
           },
           "markets": {
             "ml": {
@@ -413,18 +419,18 @@
                   "novig_pct": 41.0,
                   "model_pct": 41.0,
                   "implied_pct": 42.4,
-                  "edge_pp": 0.3,
-                  "gap_pp": 2.0,
+                  "edge_pp": 0.7,
+                  "gap_pp": 2.4,
                   "strong": false,
-                  "_edge": 0.3219040634575121,
-                  "_gap": 2.0317608353321024,
+                  "_edge": 0.7070742752585901,
+                  "_gap": 2.416931047133181,
                   "fair_pct": 40.7,
                   "blend_pct": 40.7,
                   "_bedge": -1.7098567718745905,
                   "novig_prev_pct": 40.7,
                   "fair_book": "Pinnacle no-vig",
-                  "model_raw_pct": 42.7,
-                  "model_unproven_pct": 42.7,
+                  "model_raw_pct": 43.1,
+                  "model_unproven_pct": 43.1,
                   "shown_pct": 41.0,
                   "shown_source": "market no-vig fair % (model unproven)"
                 },
@@ -437,18 +443,18 @@
                   "novig_pct": 59.0,
                   "model_pct": 59.0,
                   "implied_pct": 61.8,
-                  "edge_pp": -4.5,
-                  "gap_pp": -2.0,
+                  "edge_pp": -4.9,
+                  "gap_pp": -2.4,
                   "strong": false,
-                  "_edge": -4.526846488092007,
-                  "_gap": -2.031760835332097,
+                  "_edge": -4.912016699893085,
+                  "_gap": -2.416931047133175,
                   "fair_pct": 59.3,
                   "blend_pct": 59.3,
                   "_bedge": -2.4950856527599097,
                   "novig_prev_pct": 59.3,
                   "fair_book": "Pinnacle no-vig",
-                  "model_raw_pct": 57.3,
-                  "model_unproven_pct": 57.3,
+                  "model_raw_pct": 56.9,
+                  "model_unproven_pct": 56.9,
                   "shown_pct": 59.0,
                   "shown_source": "market no-vig fair % (model unproven)"
                 }
@@ -483,18 +489,18 @@
                   "novig_pct": 63.8,
                   "model_pct": 63.8,
                   "implied_pct": 66.4,
-                  "edge_pp": -2.9,
-                  "gap_pp": -0.1,
+                  "edge_pp": -2.4,
+                  "gap_pp": 0.3,
                   "strong": false,
-                  "_edge": -2.8525196542970033,
-                  "_gap": -0.09998480357500394,
+                  "_edge": -2.422018477983534,
+                  "_gap": 0.33051637273846524,
                   "fair_pct": 61.4,
                   "blend_pct": 63.7,
                   "_bedge": -2.7525348507219882,
                   "novig_prev_pct": 63.7,
                   "fair_book": "Pinnacle no-vig",
-                  "model_raw_pct": 63.6,
-                  "model_unproven_pct": 63.6,
+                  "model_raw_pct": 64.0,
+                  "model_unproven_pct": 64.0,
                   "shown_pct": 63.8,
                   "shown_source": "market no-vig fair % (model unproven)"
                 },
@@ -507,18 +513,18 @@
                   "novig_pct": 36.2,
                   "model_pct": 36.2,
                   "implied_pct": 37.9,
-                  "edge_pp": -1.5,
-                  "gap_pp": 0.1,
+                  "edge_pp": -1.9,
+                  "gap_pp": -0.3,
                   "strong": false,
-                  "_edge": -1.4692212446251074,
-                  "_gap": 0.09998480357500394,
+                  "_edge": -1.8997224209385766,
+                  "_gap": -0.33051637273846524,
                   "fair_pct": 38.6,
                   "blend_pct": 36.3,
                   "_bedge": -1.5692060482001169,
                   "novig_prev_pct": 36.3,
                   "fair_book": "Pinnacle no-vig",
-                  "model_raw_pct": 36.4,
-                  "model_unproven_pct": 36.4,
+                  "model_raw_pct": 36.0,
+                  "model_unproven_pct": 36.0,
                   "shown_pct": 36.2,
                   "shown_source": "market no-vig fair % (model unproven)"
                 }
@@ -553,18 +559,18 @@
                   "novig_pct": 52.1,
                   "model_pct": 52.1,
                   "implied_pct": 53.5,
-                  "edge_pp": -4.4,
-                  "gap_pp": -2.0,
+                  "edge_pp": -4.9,
+                  "gap_pp": -2.5,
                   "strong": false,
-                  "_edge": -4.392782416240376,
-                  "_gap": -1.9878339418520075,
+                  "_edge": -4.8611493249661075,
+                  "_gap": -2.456200850577739,
                   "fair_pct": 51.1,
                   "blend_pct": 51.1,
                   "_bedge": -2.4049484743883687,
                   "novig_prev_pct": 51.1,
                   "fair_book": "Pinnacle no-vig",
-                  "model_raw_pct": 49.1,
-                  "model_unproven_pct": 49.1,
+                  "model_raw_pct": 48.6,
+                  "model_unproven_pct": 48.6,
                   "shown_pct": 52.1,
                   "shown_source": "market no-vig fair % (model unproven)"
                 },
@@ -577,18 +583,18 @@
                   "novig_pct": 47.9,
                   "model_pct": 47.9,
                   "implied_pct": 51.2,
-                  "edge_pp": -0.3,
-                  "gap_pp": 2.0,
+                  "edge_pp": 0.2,
+                  "gap_pp": 2.5,
                   "strong": false,
-                  "_edge": -0.31510187190482153,
-                  "_gap": 1.987833941852013,
+                  "_edge": 0.1532650368209043,
+                  "_gap": 2.456200850577739,
                   "fair_pct": 48.9,
                   "blend_pct": 48.9,
                   "_bedge": -2.3029358137568288,
                   "novig_prev_pct": 48.9,
                   "fair_book": "Pinnacle no-vig",
-                  "model_raw_pct": 50.9,
-                  "model_unproven_pct": 50.9,
+                  "model_raw_pct": 51.4,
+                  "model_unproven_pct": 51.4,
                   "shown_pct": 47.9,
                   "shown_source": "market no-vig fair % (model unproven)"
                 }
@@ -609,7 +615,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-12-01T10:08:13-06:00"
+          "refreshed_ct": "2026-12-01T11:22:48-06:00"
         },
         "market_edge": {
           "ml": {
@@ -914,14 +920,20 @@
           "goalies": {
             "home": {
               "goalie": "Logan Thompson",
-              "status": "Likely",
+              "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-12-01T10:08:13-06:00",
+              "seen_time_ct": "2026-12-01T11:22:48-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
-            "away": null
+            "away": {
+              "goalie": "Kevin Lankinen",
+              "status": "Likely",
+              "source": "dailyfaceoff",
+              "seen_time_ct": "2026-12-01T11:22:48-06:00",
+              "file": "nhl_goalie_log.jsonl"
+            }
           },
-          "goalie_flag": "GOALIE UNCONFIRMED (away, home) — model uses the recent-starter mix / likely starter; re-check before puck drop",
+          "goalie_flag": "GOALIE UNCONFIRMED (away) — model uses the recent-starter mix / likely starter; re-check before puck drop",
           "fair": {
             "lam_home": 4.05,
             "lam_away": 2.311,
@@ -929,15 +941,15 @@
             "source": "Poisson + draw inflation 1.50 + empty-net overlay + OT/SO (P home 0.524), solved to the market no-vig ML and total"
           },
           "nhl_model": {
-            "reg_goals_home": 4.22,
+            "reg_goals_home": 4.33,
             "reg_goals_away": 2.81,
-            "reg_tie_pct": 18.5,
+            "reg_tie_pct": 18.1,
             "b2b_home": 0,
             "b2b_away": 0,
-            "goalie_home": "Logan Thompson (Likely)",
-            "goalie_away": "recent-starter mix (no log entry)",
+            "goalie_home": "Logan Thompson (Confirmed)",
+            "goalie_away": "Kevin Lankinen (Likely)",
             "gsax_pg_home": 0.1,
-            "gsax_pg_away": -0.18
+            "gsax_pg_away": -0.29
           },
           "markets": {
             "ml": {
@@ -954,18 +966,18 @@
                   "novig_pct": 25.4,
                   "model_pct": 25.4,
                   "implied_pct": 27.0,
-                  "edge_pp": 4.2,
-                  "gap_pp": 5.3,
+                  "edge_pp": 3.0,
+                  "gap_pp": 4.2,
                   "strong": false,
-                  "_edge": 4.180860543256548,
-                  "_gap": 5.295048936596886,
+                  "_edge": 3.039840353109191,
+                  "_gap": 4.154028746449528,
                   "fair_pct": 25.9,
                   "blend_pct": 25.9,
                   "_bedge": -1.1141883933403374,
                   "novig_prev_pct": 25.9,
                   "fair_book": "Pinnacle no-vig",
-                  "model_raw_pct": 31.2,
-                  "model_unproven_pct": 31.2,
+                  "model_raw_pct": 30.1,
+                  "model_unproven_pct": 30.1,
                   "shown_pct": 25.4,
                   "shown_source": "market no-vig fair % (model unproven)"
                 },
@@ -978,18 +990,18 @@
                   "novig_pct": 74.6,
                   "model_pct": 74.6,
                   "implied_pct": 77.3,
-                  "edge_pp": -8.5,
-                  "gap_pp": -5.3,
+                  "edge_pp": -7.3,
+                  "gap_pp": -4.2,
                   "strong": false,
-                  "_edge": -8.480614843010848,
-                  "_gap": -5.29504893659688,
+                  "_edge": -7.33959465286349,
+                  "_gap": -4.154028746449523,
                   "fair_pct": 74.1,
                   "blend_pct": 74.1,
                   "_bedge": -3.1855659064139674,
                   "novig_prev_pct": 74.1,
                   "fair_book": "Pinnacle no-vig",
-                  "model_raw_pct": 68.8,
-                  "model_unproven_pct": 68.8,
+                  "model_raw_pct": 69.9,
+                  "model_unproven_pct": 69.9,
                   "shown_pct": 74.6,
                   "shown_source": "market no-vig fair % (model unproven)"
                 }
@@ -1024,18 +1036,18 @@
                   "novig_pct": 45.2,
                   "model_pct": 45.2,
                   "implied_pct": 47.6,
-                  "edge_pp": 1.4,
-                  "gap_pp": 3.2,
+                  "edge_pp": -0.1,
+                  "gap_pp": 1.8,
                   "strong": false,
-                  "_edge": 1.3547216815505303,
-                  "_gap": 3.2481231773377086,
+                  "_edge": -0.1073106134012014,
+                  "_gap": 1.7860908823859767,
                   "fair_pct": 43.1,
                   "blend_pct": 45.7,
                   "_bedge": -1.893401495787178,
                   "novig_prev_pct": 45.7,
                   "fair_book": "Pinnacle no-vig",
-                  "model_raw_pct": 49.0,
-                  "model_unproven_pct": 49.0,
+                  "model_raw_pct": 47.5,
+                  "model_unproven_pct": 47.5,
                   "shown_pct": 45.2,
                   "shown_source": "market no-vig fair % (model unproven)"
                 },
@@ -1048,18 +1060,18 @@
                   "novig_pct": 54.8,
                   "model_pct": 54.8,
                   "implied_pct": 56.5,
-                  "edge_pp": -5.5,
-                  "gap_pp": -3.2,
+                  "edge_pp": -4.0,
+                  "gap_pp": -1.8,
                   "strong": false,
-                  "_edge": -5.495508431032925,
-                  "_gap": -3.248123177337703,
+                  "_edge": -4.033476136081193,
+                  "_gap": -1.7860908823859711,
                   "fair_pct": 56.9,
                   "blend_pct": 54.3,
                   "_bedge": -2.247385253695222,
                   "novig_prev_pct": 54.3,
                   "fair_book": "Pinnacle no-vig",
-                  "model_raw_pct": 51.0,
-                  "model_unproven_pct": 51.0,
+                  "model_raw_pct": 52.5,
+                  "model_unproven_pct": 52.5,
                   "shown_pct": 54.8,
                   "shown_source": "market no-vig fair % (model unproven)"
                 }
@@ -1094,18 +1106,18 @@
                   "novig_pct": 54.4,
                   "model_pct": 54.4,
                   "implied_pct": 56.5,
-                  "edge_pp": 4.0,
-                  "gap_pp": 6.3,
+                  "edge_pp": 5.4,
+                  "gap_pp": 7.7,
                   "strong": false,
-                  "_edge": 4.03095988449479,
-                  "_gap": 6.27834513819,
+                  "_edge": 5.412973457020875,
+                  "_gap": 7.660358710716086,
                   "fair_pct": 54.3,
                   "blend_pct": 54.3,
                   "_bedge": -2.247385253695211,
                   "novig_prev_pct": 54.3,
                   "fair_book": "Pinnacle no-vig",
-                  "model_raw_pct": 60.6,
-                  "model_unproven_pct": 60.6,
+                  "model_raw_pct": 61.9,
+                  "model_unproven_pct": 61.9,
                   "shown_pct": 54.4,
                   "shown_source": "market no-vig fair % (model unproven)"
                 },
@@ -1118,18 +1130,18 @@
                   "novig_pct": 45.6,
                   "model_pct": 45.6,
                   "implied_pct": 47.6,
-                  "edge_pp": -8.2,
-                  "gap_pp": -6.3,
+                  "edge_pp": -9.6,
+                  "gap_pp": -7.7,
                   "strong": false,
-                  "_edge": -8.171746633977184,
-                  "_gap": -6.27834513819,
+                  "_edge": -9.55376020650327,
+                  "_gap": -7.660358710716086,
                   "fair_pct": 45.7,
                   "blend_pct": 45.7,
                   "_bedge": -1.893401495787178,
                   "novig_prev_pct": 45.7,
                   "fair_book": "Pinnacle no-vig",
-                  "model_raw_pct": 39.4,
-                  "model_unproven_pct": 39.4,
+                  "model_raw_pct": 38.1,
+                  "model_unproven_pct": 38.1,
                   "shown_pct": 45.6,
                   "shown_source": "market no-vig fair % (model unproven)"
                 }
@@ -1150,7 +1162,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-12-01T10:08:13-06:00"
+          "refreshed_ct": "2026-12-01T11:22:48-06:00"
         },
         "market_edge": {
           "ml": {
@@ -1457,7 +1469,7 @@
               "goalie": "Ilya Sorokin",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-12-01T10:08:13-06:00",
+              "seen_time_ct": "2026-12-01T11:22:48-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
             "away": null
@@ -1691,7 +1703,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-12-01T10:08:13-06:00"
+          "refreshed_ct": "2026-12-01T11:22:48-06:00"
         },
         "market_edge": {
           "ml": {
@@ -1998,7 +2010,7 @@
               "goalie": "Connor Hellebuyck",
               "status": "Likely",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-12-01T10:08:13-06:00",
+              "seen_time_ct": "2026-12-01T11:22:48-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
             "away": null
@@ -2232,7 +2244,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-12-01T10:08:13-06:00"
+          "refreshed_ct": "2026-12-01T11:22:48-06:00"
         },
         "market_edge": {
           "ml": {
@@ -2539,7 +2551,7 @@
               "goalie": "Jeremy Swayman",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-12-01T10:08:13-06:00",
+              "seen_time_ct": "2026-12-01T11:22:48-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
             "away": null
@@ -2773,7 +2785,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-12-01T10:08:13-06:00"
+          "refreshed_ct": "2026-12-01T11:22:48-06:00"
         },
         "market_edge": {
           "ml": {
@@ -3080,14 +3092,14 @@
               "goalie": "Devon Levi",
               "status": "Confirmed",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-12-01T10:08:13-06:00",
+              "seen_time_ct": "2026-12-01T11:22:48-06:00",
               "file": "nhl_goalie_log.jsonl"
             },
             "away": {
               "goalie": "Colten Ellis",
               "status": "Likely",
               "source": "dailyfaceoff",
-              "seen_time_ct": "2026-12-01T10:08:13-06:00",
+              "seen_time_ct": "2026-12-01T11:22:48-06:00",
               "file": "nhl_goalie_log.jsonl"
             }
           },
@@ -3320,7 +3332,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-12-01T10:08:13-06:00"
+          "refreshed_ct": "2026-12-01T11:22:48-06:00"
         },
         "market_edge": {
           "ml": {
@@ -3855,7 +3867,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-12-01T10:08:13-06:00"
+          "refreshed_ct": "2026-12-01T11:22:48-06:00"
         },
         "market_edge": {
           "ml": {
@@ -4390,7 +4402,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-12-01T10:08:13-06:00"
+          "refreshed_ct": "2026-12-01T11:22:48-06:00"
         },
         "market_edge": {
           "ml": {
@@ -4925,7 +4937,7 @@
               }
             }
           },
-          "refreshed_ct": "2026-12-01T10:08:13-06:00"
+          "refreshed_ct": "2026-12-01T11:22:48-06:00"
         },
         "market_edge": {
           "ml": {
