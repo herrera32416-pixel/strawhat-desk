@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Grand Line Picks desk2 builder. Look is SportsLine-inspired; pick logic unchanged."""
-import json,os,re,html,math,datetime as dt
+import json, sys as _rcsys
+_rcsys.path.insert(0, '/workspace/betsim')
+import record_config as _RC,os,re,html,math,datetime as dt
 from zoneinfo import ZoneInfo
 H=os.path.dirname(os.path.abspath(__file__))
 REAL="/workspace/betsim/desk2/data/games.json"; MOCK=os.path.join(H,"data/mock_games.json")
@@ -23,7 +25,7 @@ def norm(r):
         bk=str(r.get("book") or "").lower(); k="bovada" if "bovada" in bk else "dk" if "draft" in bk else "betr" if "betr" in bk else None
         r["prices"]={k:r.get("best_price")} if k else {}
     r["prices"]={k:num(v) for k,v in r["prices"].items()}
-    for k in ("pinnacle_novig_pct","betsim_pct","betsim_model_pct"): r[k]=pct(r.get(k))
+    for k in ("pinnacle_novig_pct","betsim_pct","betsim_model_pct","board_pct","v3_pct","v5_pct","glp_pct"): r[k]=pct(r.get(k))
     for k in ("strawhat_pct","strawhat_src","blend_pct","agree"): r.pop(k,None)   # Strawhat model dropped Oct 17
     if not r.get("game_id"): r["game_id"]=f'{r["away"]}@{r["home"]}|{r.get("kickoff_ct")}'
     return r
@@ -198,11 +200,27 @@ def col(r):
     res=f' <span class="r{r["result"]}">{r["result"]}</span>' if r.get("result") in ("W","L","P") else ""
     def p(k): v=r.get(k); return "—" if v is None else f"{v:.0f}%"
     mk={"ml":"MONEYLINE","spread":"SPREAD","total":"TOTAL"}[m]
+    if r.get("board_pct") is not None:
+        shown=p("board_pct")
+    elif r.get("pct_label"):
+        shown=p("betsim_model_pct")
+    else:
+        shown=p("betsim_pct")
+    label=r.get("board_label") or "v3"
+    a3='<div class="agree3" title="all three models agree — paper">agree3 · paper</div>' if r.get("agree3") else ""
+    paper=""
+    pres=str(r.get("board_presentation") or "")
+    if str(r.get("sport") or "").upper()=="CBB" or pres=="paper":
+        paper='<div class="paper-slot">PAPER · not a bet</div>'
+    elif pres=="off_live":
+        paper='<div class="paper-slot">off live card · paper</div>'
+    elif r.get("board_proven"):
+        paper='<div class="proven-slot" title="100+ graded games, best $ at $20 flat">PROVEN slot</div>'
     return (
-        f'<div class="col{" star" if s else ""}"><div class="mk">{mk}{res}{star}</div>'
+        f'<div class="col{" star" if s else ""}{" agree3col" if r.get("agree3") else ""}"><div class="mk">{mk}{res}{star}</div>'
         f'<div class="pk">{E(pick(r))}</div>'
         f'<div class="px">Bovada <b>{am(pr.get("bovada"))}</b></div><div class="ref">ref DK {am(pr.get("dk"))} · Betr {am(pr.get("betr"))}</div>'
-        f'<div class="mo"><div class="mg"><div><b>{p("betsim_model_pct") if r.get("pct_label") else p("betsim_pct")}</b><span>Sim Bot model</span></div></div>{tag}</div></div>'
+        f'<div class="mo"><div class="mg"><div><b>{shown}</b><span>{E(label)}</span></div></div>{tag}{a3}{paper}</div></div>'
     )
 def tier_pill(tag, reason="", under_pct=False):
     """Always render a tag slot under model % (Luis Nov 8 10:55 PM CT). Empty -> muted PASS."""
@@ -270,6 +288,27 @@ def _tbl(cols, rows):
         cells=''.join(f'<td>{E(str(x if x is not None else ""))}</td>' for x in r)
         body.append(f'<tr>{cells}</tr>')
     return f'<table><thead><tr>{h}</tr></thead><tbody>{"".join(body)}</tbody></table>'
+COMBOS="/workspace/shared-desk/model/combos_latest.json"
+def combos_panels():
+    """Teasers & Parlays (Luis Nov 24 2026): PAPER, weekends only (Sat CFB, Sun NFL) unless forced. Model % only."""
+    try:
+        D=json.load(open(COMBOS))
+    except Exception:
+        return []
+    out=[]
+    for day,b in sorted((D.get("display") or {}).items()):
+        rows=[]
+        for c in (b.get("parlays") or [])+(b.get("teasers") or []):
+            kind="Parlay" if c.get("type")=="parlay" else "6-pt teaser"
+            legs="<br>".join(E(f'{x.get("side")} {("ML" if x.get("market")=="ml" else (x.get("teaser_line") if c.get("type")!="parlay" else x.get("line")))} ({x.get("price")}) · {x.get("p",0)*100:.1f}%') for x in c.get("legs") or [])
+            am=c.get("american"); am=f"+{am}" if isinstance(am,(int,float)) and am>0 else str(am)
+            rows.append(f'<tr><td>{E(kind)} · {c.get("n")}</td><td>{legs}</td><td>{c.get("p",0)*100:.1f}%</td><td>{E(am)}</td><td>{c.get("ev",0)*100:+.1f}%</td></tr>')
+        body=("<table><thead><tr><th>Type</th><th>Legs (model %)</th><th>Combined %</th><th>Bovada pays</th><th>EV</th></tr></thead><tbody>"+"".join(rows)+"</tbody></table>") if rows else '<p class="pass" style="padding:6px 0">No +EV combos from strong legs for this day.</p>'
+        out.append(f'<div class="c panel" data-sp="TEASERS PARLAYS" data-date="{E(day)}"><div class="h">TEASERS &amp; PARLAYS · {E(b.get("label") or "")} · {E(day)} · PAPER (graded, not counted as bets until it has a track record)</div>'
+                   '<div class="m">Legs: strong picks (60%+, fair Bovada price, different games). Paper-only markets and CBB are never legs. Teaser payouts are an assumed standard table; check Bovada.</div>'
+                   +body+'</div>')
+    return out
+
 def picks_panels(P):
     """HTML cards for LIVE CARD + RECORD tabs (desk2 style). data-sp must match tab labels."""
     if not P: return []
@@ -295,7 +334,7 @@ def picks_panels(P):
     # RECORD / PAPER
     sc=P.get('score') or []
     sc_rows=[[s.get('label',''), s.get('rec',''), s.get('usd','')] for s in sc]
-    out.append('<div class="c panel" data-sp="RECORD"><div class="h">SCOREBOARD · since Oct 28 · $20 flat</div>'
+    out.append('<div class="c panel" data-sp="RECORD"><div class="h">SCOREBOARD · ' + _RC.record_label() + ' · $20 flat</div>'
                +_tbl(['Column','W-L-P','$'], sc_rows)+'</div>')
     desk=P.get('desk') or {}
     out.append('<div class="c panel" data-sp="RECORD"><div class="h">DESK CARD · lean / fade</div>'
@@ -383,11 +422,25 @@ body{min-height:100%}
 .brand .t{font-size:22px;font-weight:800;line-height:1.1;letter-spacing:.01em}
 .brand .sub{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
 .recstrip-top{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.betsbox{background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin:6px 0 8px}
+.betsbox .bh{font-weight:800;color:var(--gold);font-size:14px;margin-bottom:4px}
+.betsbox .bn{color:var(--muted);font-size:13px}
+.betsbox .bi{font-size:14px;padding:4px 0;border-top:1px solid var(--line)}
+.betsbox .bi:first-of-type{border-top:0}
+.betsbox .bm{display:block;color:var(--muted);font-size:12px}
 .rec-item{background:var(--navy2);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px;line-height:1.2}
 .rec-item .rlab{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .rec-item .usd.pos{color:var(--pos)}
 .rec-item .usd.neg{color:var(--neg)}
 .rec-item.live{border-color:#1e6b4a}
+.cbbbox{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:13px}
+.cbbbox summary{cursor:pointer}
+.cbbbox .pp{font-size:11px;border:1px solid var(--muted);color:var(--muted);border-radius:6px;padding:0 5px}
+.cbbbox .sh{font-weight:700;margin:6px 0 2px;color:var(--muted)}
+.cbbbox .ci{padding:3px 0;border-top:1px solid var(--line)}
+.cbbbox .bm{display:block;color:var(--muted);font-size:12px}
+.cbbbox .bn{color:var(--muted)}
+.cbbbox .cr.W{color:#3fb950}.cbbbox .cr.L{color:#f85149}
 .rec-note{font-size:11px;color:var(--muted);margin:2px 0 8px;line-height:1.4}
 .fixit-strip{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 0 8px;scrollbar-width:thin}
 .fixit-strip a{text-decoration:none;color:inherit}
@@ -445,6 +498,13 @@ body{min-height:100%}
 .mg div{flex:1;background:#121c2e;border-radius:6px;padding:4px 0 3px;text-align:center;min-width:0}
 .mg b{display:block;font-size:20px;color:var(--model);font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .mg span{font-size:8px;color:var(--muted);letter-spacing:.02em}
+.agree3{display:inline-block;margin:3px 0 0;padding:1px 7px;border-radius:999px;background:#3a2e10;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.03em;line-height:1.5}
+.meta .agree3{margin-left:6px;margin-top:2px}
+.paper-slot{display:inline-block;margin:3px 0 0;padding:1px 7px;border-radius:999px;background:#1a2436;color:#c9d2e3;font-size:9px;font-weight:700;letter-spacing:.02em}
+.meta .paper-slot{margin-left:6px}
+.proven-slot{display:inline-block;margin:3px 0 0;padding:1px 7px;border-radius:999px;background:#0f3a22;color:#7ee2a8;font-size:9px;font-weight:800;letter-spacing:.03em}
+.col.agree3col{box-shadow:inset 0 0 0 1px rgba(240,193,75,.35)}
+.c.agree3play{box-shadow:0 0 0 1px rgba(240,193,75,.28)}
 .n{font-size:11px;color:#aa9;margin-top:6px}
 .rW{color:#3c3}.rL{color:#e44}.rP{color:#aaa}
 .panel{overflow-x:auto}
@@ -497,6 +557,7 @@ JS=r'''(function(){
       var show;
       if(sport==="ALL") show=!isPanel(c) && (!dd || dd===date);
       else if(sport==="LIVE CARD"||sport==="BET LEAN FADE"||sport==="RECORD") show=isPanel(c) && sp===sport;
+      else if(sport==="TEASERS PARLAYS") show=isPanel(c) && sp===sport && (!dd || dd===date);
       else show=!isPanel(c) && sp===sport && (!dd || dd===date);
       c.style.display=show?"":"none";
     });
@@ -536,12 +597,245 @@ def _rec_item(label, rec, usd, cls=""):
     return (f'<div class="rec-item {E(cls)}"><span class="rlab">{E(label)}</span> '
             f'{E(str(rec))} <span class="usd {uc}">{E(str(usd))}</span></div>')
 
+def cbb_paper_html(today):
+    """Nov 25 2026 11:13 AM CT (Luis 'Yes'): compact PAPER-ONLY CBB section. No stake; never on the live card.
+    Picks = shared-desk/ledger/cbb_paper_graded.csv (locked pre-game rows from model/cbb/paper/cbb_paper_<date>.csv);
+    record = shared-desk/ledger/cbb_paper_summary.json (grader/grade_cbb_paper.py, $20 flat at Bovada price)."""
+    import csv as _csv
+    try:
+        S=json.load(open("/workspace/shared-desk/ledger/cbb_paper_summary.json"))
+        R=[r for r in _csv.DictReader(open("/workspace/shared-desk/ledger/cbb_paper_graded.csv")) if r.get("date")==str(today)]
+    except Exception:
+        return ""
+    def rs(d):
+        u=float(d.get("usd") or 0); sg="+" if u>0 else ("-" if u<0 else "")
+        pu=f'-{d["p"]}' if d.get("p") else ""
+        return f'{d.get("w",0)}-{d.get("l",0)}{pu} <span class="usd {"pos" if u>0 else ("neg" if u<0 else "")}">{sg}${abs(u):.2f}</span>'+(f' ({d["pending"]} pending)' if d.get("pending") else "")
+    def px(v):
+        try: v=int(float(v)); return f"+{v}" if v>0 else str(v)
+        except Exception: return E(str(v))
+    def ln(v):
+        try: v=float(v); return (f"+{v:g}" if v>0 else f"{v:g}")
+        except Exception: return ""
+    def ct(u):
+        try: return dt.datetime.strptime(u[:16],"%Y-%m-%dT%H:%M").replace(tzinfo=dt.timezone.utc).astimezone(CT).strftime("%-I:%M %p")
+        except Exception: return ""
+    def pick(r):
+        if r["market"]=="TOTAL": t=f'{r["side"]} {float(r["line"]):g}'
+        elif r["market"]=="SPREAD": t=f'{r["side"]} {ln(r["line"])}'
+        else: t=f'{r["side"]} ML'
+        res=f' <b class="cr {r["result"]}">{r["result"]}</b>' if r.get("result") else ""
+        return f'{E(t)} ({px(r["price"])}) · model {float(r["model_pct"]):.0f}%{res}'
+    val=[r for r in R if r.get("flag")=="PAPER_VALUE"]
+    games={}
+    for r in R: games.setdefault(r["espn_id"],{})[r["market"]]=r
+    gl=sorted(games.values(),key=lambda g:next(iter(g.values())).get("start_utc",""))
+    vl="".join(f'<div class="ci"><b>{pick(r)}</b><span class="bm">{E(r["away"])} @ {E(r["home"])} · {E(ct(r.get("start_utc","")))} CT · edge {float(r["edge_pts"]):.1f} pts</span></div>' for r in val) or '<div class="bn">No value picks today.</div>'
+    al="".join(f'<div class="ci">{E(next(iter(g.values()))["away"])} @ {E(next(iter(g.values()))["home"])} <span class="bm">{E(ct(next(iter(g.values())).get("start_utc","")))} CT'
+               +"".join(f' · {m.title()}: {pick(g[m])}' for m in ("SPREAD","TOTAL") if m in g)+'</span></div>' for g in gl)
+    return ('<details class="cbbbox"><summary><b>College basketball · PAPER</b> <span class="pp">no stake</span> '
+            f'· value picks {rs(S.get("value",{}))} · all picks {rs(S.get("all",{}))}</summary>'
+            f'<div class="sh">Value picks today ({len(val)})</div>{vl}'
+            f'<details><summary class="sh">Every game today ({len(gl)}) · spread + total pick</summary>{al}</details>'
+            '<div class="bm">Paper only: tracked and graded at $20 flat at the Bovada price. Not bets.</div></details>')
+
+def winners_tier_html(today):
+    """Winners tier (Luis OK Dec 14 2026 5:24 PM CT): unanimous ML, model win % >= 70, official straights.
+    Reads /workspace/betsim/desk2/data/winners_tier_ledger.csv (written by bet_only_card.py). Model win % only."""
+    import csv as _csv
+    try:
+        rows=[r for r in _csv.DictReader(open("/workspace/betsim/desk2/data/winners_tier_ledger.csv"))
+              if r.get("date")==str(today) and r.get("tier")=="WINNERS"]
+    except Exception:
+        return ''
+    if not rows:
+        return ''
+    try:
+        _rcsys.path.insert(0, "/workspace/betsim/desk2")
+        import winners_tier as _wt
+        rec=_wt.record()
+        recline=f"Record since Dec 14: {rec['rec']} · hit {rec['hit']} · {rec['pending']} pending"
+    except Exception:
+        recline="Record since Dec 14: 0-0"
+    rows.sort(key=lambda r: -float(r.get("win_pct") or 0))
+    def t12(x):
+        try: return dt.datetime.strptime(x, "%H:%M").strftime("%-I:%M %p")
+        except Exception: return x
+    li=[]
+    for r in rows:
+        if r.get("status")!="official": continue
+        res=r.get("result") or "pending"
+        tail="" if res in ("pending","") else f" · {E(res)}"
+        li.append(f'<div class="bi"><b>{E(r["pick"])}</b> ML · model {float(r["win_pct"]):.1f}% · official straight{tail}'
+                  f'<span class="bm">[tier=WINNERS] · {E(r["sport"])} · {E(r["game"])} · {E(t12(r.get("start_ct") or ""))} CT · agree {E(r.get("agree") or "")}</span></div>')
+    for r in rows:
+        if r.get("status")=="sit_out":
+            why=(r.get("note") or "").replace("late drop: ","")
+            li.append(f'<div class="bi bn">Sits out: <b>{E(r["pick"])}</b> ML · model {float(r["win_pct"]):.1f}%'
+                      f'<span class="bm">[tier=WINNERS · sit_out] · {E(r["sport"])} · {E(r["game"])} · {E(t12(r.get("start_ct") or ""))} CT · {E(why)}</span></div>')
+    return ('<div class="betsbox" id="winners-tier"><div class="bh">WINNERS TIER · official straights · unanimous moneylines, model win % 70%+</div>'
+            f'<div class="bm">{E(recline)} · no price band or favorite cap · everything below stays tracking/paper</div>'
+            + "".join(li) + '</div>')
+
+def all_models_html(today):
+    """2026-12-14 (Luis OK, Edge War Room): full Combined Winner Board (every model's call) shown directly under the
+    Winners tier, so Luis needs one link. Display only: reads /workspace/shared-desk/paper-agreement/combined-board/latest.csv
+    at build time and never writes picks, tiers, ledgers or grading. Model win % only (no market figures)."""
+    import csv as _csv
+    src="/workspace/shared-desk/paper-agreement/combined-board/latest.csv"
+    try:
+        with open(src, newline="") as f:
+            rows=list(_csv.DictReader(f))
+    except Exception:
+        return ''
+    rows=[r for r in rows if (r.get("date") or "")==str(today)]
+    if not rows:
+        return ''
+    # sit-outs: same rule as the Winners tier (ML deep-check DROP on a Tier 1 game); the ledger status wins when present
+    drops={}
+    try:
+        with open(f"/workspace/shared-desk/paper-agreement/deep-check/deep_check_{today}.csv", newline="") as f:
+            for r in _csv.DictReader(f):
+                if (r.get("market") or "").lower()=="ml" and (r.get("keep_drop") or "").strip().upper()=="DROP":
+                    drops[(r.get("game") or "").strip()]=1
+    except Exception:
+        pass
+    led={}
+    try:
+        with open("/workspace/betsim/desk2/data/winners_tier_ledger.csv", newline="") as f:
+            for r in _csv.DictReader(f):
+                if r.get("date")==str(today) and r.get("tier")=="WINNERS":
+                    led[str(r.get("espn_id"))]=r.get("status") or ""
+    except Exception:
+        pass
+    order=["Tier 1","Tier 2","Tier 3","2/2 Agreement (Tracking)","Split / Tracking","No engine reported"]
+    labels={"Tier 1":"Tier 1 \u00b7 Winners tier candidates (all models agree, 70%+)",
+            "Tier 2":"Tier 2 \u00b7 tracking (all agree, 65\u201370%)",
+            "Tier 3":"Tier 3 \u00b7 tracking (all agree, under 65%)",
+            "2/2 Agreement (Tracking)":"2/2 agreement \u00b7 tracking (only two models reported)",
+            "Split / Tracking":"Splits \u00b7 tracking (models disagree)",
+            "No engine reported":"No model reported"}
+    def wp(v):
+        try: return float(v)
+        except Exception: return None
+    def t12(x):
+        try: return dt.datetime.strptime((x or "").strip(), "%H:%M").strftime("%-I:%M %p")
+        except Exception: return x or "TBD"
+    def tier_key(r):
+        t=(r.get("tier") or "").strip()
+        return order.index(t) if t in order else len(order)
+    rows.sort(key=lambda r:(tier_key(r), -(wp(r.get("consensus_wp")) or 0), r.get("start_ct") or ""))
+    engines=[("betsim","BetSim"),("fivesport","Five-Sport"),("modellab","Model Lab"),("upgraded","Upgraded")]
+    out=[]; cur=None
+    for r in rows:
+        t=(r.get("tier") or "").strip()
+        if t!=cur:
+            cur=t
+            n=sum(1 for x in rows if (x.get("tier") or "").strip()==t)
+            out.append(f'<div class="amh">{E(labels.get(t, t or "Other"))} <span class="bm" style="display:inline">({n})</span></div>')
+        pick=(r.get("consensus_pick") or "").strip()
+        split="split" in t.lower()
+        if pick and split: head=f'Split \u00b7 majority <b>{E(pick)}</b>'
+        elif pick: head=f'Pick: <b>{E(pick)}</b>'
+        else: head='<span class="bn">No consensus pick</span>'
+        c=wp(r.get("consensus_wp"))
+        if c is not None and pick: head+=f' \u00b7 model {c:.1f}%'
+        agree=f'{r.get("agree_count") or 0}/{r.get("n_engines") or 0}'
+        eng=[]
+        for k,lab in engines:
+            ep=(r.get(f"{k}_pick") or "").strip(); ew=wp(r.get(f"{k}_wp"))
+            if k=="upgraded" and (r.get("upgraded_model") or "").strip(): lab=r["upgraded_model"].strip()
+            if k=="modellab" and ep and "Grand Line" in (r.get("modellab_source") or ""): lab="Model Lab (GL panel)"
+            if ep:
+                dis=' class="amdis"' if pick and ep!=pick else ''
+                eng.append(f'<span{dis}>{E(lab)}: {E(ep)}{"" if ew is None else f" {ew:.1f}%"}</span>')
+            elif k!="upgraded" or (r.get("upgraded_model") or "").strip():
+                eng.append(f'<span class="amna">{E(lab)}: \u2014</span>')
+        tier1 = t=="Tier 1"
+        st=led.get(str(r.get("espn_id")))
+        sit = tier1 and (st=="sit_out" if st else (r.get("game") or "").strip() in drops)
+        tags=[]
+        if sit: tags.append('<span class="amtag amsit">SITS OUT (late check drop)</span>')
+        elif tier1: tags.append('<span class="amtag amoff">IN WINNERS TIER</span>')
+        else: tags.append('<span class="amtag">tracking</span>')
+        if (r.get("game_state") or "").strip().lower() in ("tipped","final","live","in_progress"):
+            tags.append('<span class="amtag">tipped</span>')
+        sd=""
+        if split and (r.get("split_detail") or "").strip():
+            sd=f'<span class="bm">{E(r["split_detail"])}</span>'
+        out.append(f'<div class="bi{" amsitrow" if sit else ""}">{head} \u00b7 agree {E(agree)} {" ".join(tags)}'
+                   f'<span class="bm">{E(r.get("sport"))} \u00b7 {E(r.get("game"))} \u00b7 {E(t12(r.get("start_ct")))} CT \u00b7 {E(t or "")}</span>'
+                   + (f'<span class="bm ameng">{" \u00b7 ".join(eng)}</span>' if eng else '') + sd + '</div>')
+    built=""
+    try:
+        m=re.search(r"Built (\d{4}-\d{2}-\d{2} \d{1,2}:\d{2} [AP]M) CT", open("/workspace/shared-desk/paper-agreement/combined-board/latest.md").read(2000))
+        if m: built=f" \u00b7 board built {m.group(1)} CT"
+    except Exception:
+        pass
+    return ('<details class="betsbox" id="all-models" open><summary class="bh" style="cursor:pointer">ALL MODELS \u2014 FULL BOARD '
+            f'({len(rows)} games) \u00b7 tracking only unless in Winners Tier</summary>'
+            '<style>#all-models .amh{font-weight:700;font-size:13px;margin:8px 0 2px;color:var(--gold)}'
+            '#all-models .amtag{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted)}'
+            '#all-models .amoff{color:#2ecc71;border-color:#2ecc71}#all-models .amsit{color:#e74c3c;border-color:#e74c3c}'
+            '#all-models .ameng span{white-space:nowrap}#all-models .amdis{text-decoration:underline dotted}'
+            '#all-models .amna{opacity:.6}#all-models .amsitrow{opacity:.85}</style>'
+            f'<div class="bm">Every model\'s moneyline call for each game, from the Combined Winner Board{E(built)}. '
+            'Only games marked IN WINNERS TIER are official straights; everything else is tracking only. Model win % only.</div>'
+            + "".join(out) + '</details>')
+
+def todays_bets_html(today):
+    """Nov 25 2026 (Luis 11:11 AM CT): top box = only today's live BETs to place (price + model %). Read-only view of the
+    tag ledger (tier_tags_PAPER.csv, BET rows) + board games.json; pick logic is unchanged."""
+    import csv as _csv
+    led="/workspace/betsim/out/ledger/tier_tags_PAPER.csv"
+    try:
+        G=json.load(open(REAL)); G=G.get("games",G) if isinstance(G,dict) else G
+    except Exception:
+        G=[]
+    gi={(str(g.get("game_id")),str(g.get("market","")).lower()):g for g in G}
+    # gate on the CURRENT tag run (tier_tags.json today rows); stale ledger BET rows from before a re-tag are ignored
+    try:
+        T=json.load(open("/workspace/pagebuild/tier_tags.json"))
+        cur={(str(r[3]),str(r[5])) for r in (T.get("rows") or []) if r and str(r[0]).upper()=="BET"}
+    except Exception:
+        cur=set()
+    items=[]
+    try:
+        for r in _csv.DictReader(open(led)):
+            if r.get("date")!=str(today) or r.get("tag")!="BET":
+                continue
+            if (str(r.get("game") or ""),str(r.get("side") or "")) not in cur:
+                continue
+            g=gi.get((str(r.get("espn") or "").replace(".0",""),str(r.get("market","")).lower())) or {}
+            px=num(r.get("bov_price"))
+            if px is None:
+                px=num((g.get("prices") or {}).get("bovada"))
+            mp=num(g.get("board_pct"))
+            if mp is None:
+                mp=num(r.get("v5_p")) or num(r.get("v3_p"))
+            items.append((r.get("kick") or "", r.get("sport") or "", r.get("game") or "", r.get("market") or "", r.get("side") or "", px, mp, r.get("result") or ""))
+    except Exception:
+        items=[]
+    if not items:
+        return '<div class="betsbox"><div class="bh">Bets to place today</div><div class="bn">No bets today. Every game below still shows our pick.</div></div>'
+    li=[]
+    for k,sp,gm,mk,sd,px,mp,res in sorted(items):
+        t=k[11:16] if len(k)>=16 else k
+        try: t=dt.datetime.strptime(t,"%H:%M").strftime("%-I:%M %p")
+        except Exception: pass
+        mps="" if mp is None else f"{mp*100:.0f}%"
+        li.append(f'<div class="bi"><b>{E(sd)}</b> {E(mk.upper() if mk.lower()!="ml" else "ML")} · Bovada <b>{am(px) if px is not None else "—"}</b> · model {E(mps)} · $20'
+                  f'<span class="bm">{E(sp)} · {E(gm)} · {E(t)} CT{(" · "+E(res)) if res else ""}</span></div>')
+    return '<div class="betsbox"><div class="bh">Bets to place today</div>'+"".join(li)+'</div>'
+
 def main():
     mock=not os.path.exists(REAL); rows=json.load(open(MOCK if mock else REAL))
     if isinstance(rows,dict): rows=rows.get("games",rows.get("rows",[]))
     rows=[norm(r) for r in rows if r.get("market") in ("ml","spread","total")]  # straight bets only
     w=l=p=0; usd=0.0
     for r in rows:
+        if r.get("count_as_bet") is False or str(r.get("sport") or "").upper()=="CBB":
+            continue
         if stars(edge(r),r):
             res=r.get("result"); w+=res=="W"; l+=res=="L"; p+=res=="P"; o=r["prices"].get("bovada")
             if res=="W" and o: usd+=20*(o/100 if o>0 else 100/-o)
@@ -564,6 +858,20 @@ def main():
             mk={"ml":"ML","spread":"SPREAD","total":"TOTAL"}[m]
             label={"ml":"MONEYLINE","spread":"SPREAD","total":"TOTAL"}[m]
             tag,reason=lookup_tier(P, r0.get("away"), r0.get("home"), mk)
+            # 2026-11-14: NBA spread + NFL spread are lean only (not Bet). Live Card rules unchanged.
+            row=bym.get(m) or {}
+            if row.get("slot_tag")=="LEAN" or row.get("board_presentation")=="lean_only":
+                if (tag or "").upper()=="BET" or not tag:
+                    tag="LEAN"
+                    reason=row.get("slot_tag_reason") or reason or "lean only (slot rule)"
+            if row.get("board_presentation")=="paper" or str(r0.get("sport") or "").upper()=="CBB":
+                # keep existing tag but pill already marks paper/unproven for LEAN/FADE
+                pass
+            # Nov 28 2026 (Luis, -200 cap): board row leg_pool wins so a stale LEAN/BET
+            # tag cannot mark a favorite shorter than -200 as a straight bet.
+            lp=str(row.get("leg_pool") or "").upper()
+            if lp in ("PARLAY_LEG","TEASER_LEG"):
+                tag,reason=lp,(row.get("skip_reason") or reason or f"{lp}: shorter than -200 (not a straight bet)")
             pill=tier_pill(tag, reason, under_pct=True)  # PASS if none
             if m not in bym:
                 # same-size empty box with PASS under a dashed %
@@ -571,7 +879,7 @@ def main():
                     f'<div class="col empty"><div class="mk">{label}</div>'
                     f'<div class="pk">—</div><div class="tag pass">no line</div>'
                     f'<div class="px">Bovada <b>—</b></div><div class="ref">&nbsp;</div>'
-                    f'<div class="mo"><div class="mg"><div><b>—</b><span>Sim Bot model</span></div></div>'
+                    f'<div class="mo"><div class="mg"><div><b>—</b><span>v3</span></div></div>'
                     f'{pill}</div></div>'
                 )
             base=col(bym[m])
@@ -597,12 +905,16 @@ def main():
         pa_s,ph_s,pl=proj_bits(rs)
         away,home=r0.get("away") or "?", r0.get("home") or "?"
         note_html=f'<div class="n">{E(notes)}</div>' if notes else ""
+        a3any=any(r.get("agree3") for r in bym.values())
+        a3head='<div class="agree3" title="all three models agree — strongest play, paper">agree3 · paper</div>' if a3any else ""
+        cbb=sp=="CBB" or any(r.get("board_presentation")=="paper" and str(r.get("sport") or "").upper()=="CBB" for r in bym.values())
+        paperhead='<div class="paper-slot">PAPER · not a bet</div>' if cbb else ""
         cards.append(
-            f'<div class="c{" hot" if hot else ""}" data-sp="{E(sp)}" data-date="{dstr}">'
+            f'<div class="c{" hot" if hot else ""}{" agree3play" if a3any else ""}" data-sp="{E(sp)}" data-date="{dstr}">'
             f'<div class="ghead"><div class="teams">'
             f'<div class="tm">{logo_html(sp,away)}<div class="tn">{E(away)}</div><div class="ps">{pa_s}</div></div>'
             f'<div class="tm">{logo_html(sp,home)}<div class="tn"><span class="at">@</span> {E(home)}</div><div class="ps">{ph_s}</div></div>'
-            f'</div><div class="meta"><div class="when">{E(t)}</div><div class="sp">{E(sp)}</div></div></div>'
+            f'</div><div class="meta"><div class="when">{E(t)}</div><div class="sp">{E(sp)}{a3head}{paperhead}</div></div></div>'
             f'{pl}<div class="cols">{cols}</div>{note_html}</div>'
         )
     # sport tab order: NFL, CFB, NBA, NHL, CBB, then any others
@@ -635,15 +947,14 @@ def main():
     if not pcards: pcards=['<div class="c pc" data-sp="NBA PROPS"><p>No NBA props today.</p></div>']
     # NBA Props tab removed from the desk (Luis Nov 9 2026); do not append prop cards.
     if not P: P=load_picks_panel()
-    cards=cards+picks_panels(P)
+    # Nov 25 2026 11:11 AM CT (Luis): Live Card / Lean / Fade / Record tabs and panels removed from the page.
+    _cp=combos_panels(); cards=cards+_cp
     sport_btns="".join(f'<button type="button" data-t="{E(x)}">{E(x)}</button>' for x in sports)
     live_n=len((P.get("live") or {}).get("rows") or [])
     blf_n=len((P.get("tiers") or {}).get("rows") or [])
     tabs=('<div class="tabs"><button type="button" class="on" data-t="ALL">All</button>'
           +sport_btns
-          +f'<button type="button" data-t="LIVE CARD">Live Card ({live_n})</button>'
-          f'<button type="button" data-t="BET LEAN FADE">Bet / Lean / Fade ({blf_n})</button>'
-          '<button type="button" data-t="RECORD">Record / Paper</button></div>')
+          +(f'<button type="button" data-t="TEASERS PARLAYS">Teasers &amp; Parlays</button>' if _cp else '')+'</div>')
     date_btns=[]
     for d in dates:
         lab=d.strftime("%a %-d")
@@ -659,9 +970,11 @@ def main():
     recs=(P.get("tiers") or {}).get("records") or {}
     lean=recs.get("LEAN") or {}
     fade=recs.get("FADE") or {}
-    rec_html=(_rec_item("Live Card", frec[0] if len(frec)>0 else "—", frec[1] if len(frec)>1 else "", "live")
-              +_rec_item("Lean", lean.get("rec"), lean.get("usd"), "lean")
-              +_rec_item("Fade", fade.get("rec"), fade.get("usd"), "fade"))
+    bet=recs.get("BET") or {}
+    rec_html=""  # Nov 28 2026 (Luis 10:51 AM CT): removed the top "Bets" record chip
+    bets_html=todays_bets_html(today)
+    winners_html=winners_tier_html(today)
+    cbb_html=cbb_paper_html(today)
     fx_chips=[]
     for f in (P.get("fixit") or []):
         seg=str(f.get("segment") or "").replace("FIX-IT","").strip()
@@ -691,11 +1004,11 @@ def main():
         '<div class="top"><div class="top-inner">'
         '<div class="brandrow"><div class="brand">'
         '<img src="assets/glp_logo_256.png" width="48" height="48" alt="Grand Line Picks logo">'
-        f'<div><div class="t">Grand Line Picks</div><div class="sub">{E(date_label)} · model % only · $20 flat</div></div>'
+        f'<div><div class="t">Grand Line Picks</div><div class="sub">{E(date_label)} · single board · model % only · $20 flat</div></div>'
         '</div></div>'
-        f'<div class="recstrip-top">{rec_html}</div>'
-        f'<div class="rec-note">★ plays: {w}-{l}-{p} · {star_usd} at $20 flat · built {E(now_s)} · ★ ≥1pp / ★★ ≥3pp vs Bovada · straight bets only</div>'
-        f'{fixit_html}'
+        +(f'<div class="recstrip-top">{rec_html}</div>' if rec_html else '')+
+        f'{winners_html}{all_models_html(today)}{bets_html}{cbb_html}'
+        f'<div class="rec-note">$20 flat at Bovada · updated {E(now_s)}</div>'
         '</div></div>'
         f'<div class="navstick"><div class="nav-inner">{dates_html}{tabs}</div></div>'
         f'<main class="board">{body_cards}</main>'
