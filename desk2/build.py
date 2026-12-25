@@ -648,8 +648,7 @@ def winners_tier_html(today):
               if r.get("date")==str(today) and r.get("tier")=="WINNERS"]
     except Exception:
         return ''
-    if not rows:
-        return ''
+    # Always render Official Winners Picks box (shows "No plays today." when rows is empty).
     try:
         _rcsys.path.insert(0, "/workspace/betsim/desk2")
         import winners_tier as _wt
@@ -666,16 +665,183 @@ def winners_tier_html(today):
         if r.get("status")!="official": continue
         res=r.get("result") or "pending"
         tail="" if res in ("pending","") else f" · {E(res)}"
-        li.append(f'<div class="bi"><b>{E(r["pick"])}</b> ML · model {float(r["win_pct"]):.1f}% · official straight{tail}'
-                  f'<span class="bm">[tier=WINNERS] · {E(r["sport"])} · {E(r["game"])} · {E(t12(r.get("start_ct") or ""))} CT · agree {E(r.get("agree") or "")}</span></div>')
+        li.append(f'<div class="bi"><b>{E(r["pick"])}</b> ML · model {float(r["win_pct"]):.1f}%{tail}'
+                  f'<span class="bm">{E(r["sport"])} · {E(r["game"])} · {E(t12(r.get("start_ct") or ""))} CT · agree {E(r.get("agree") or "")}</span></div>')
     for r in rows:
-        if r.get("status")=="sit_out":
-            why=(r.get("note") or "").replace("late drop: ","")
-            li.append(f'<div class="bi bn">Sits out: <b>{E(r["pick"])}</b> ML · model {float(r["win_pct"]):.1f}%'
-                      f'<span class="bm">[tier=WINNERS · sit_out] · {E(r["sport"])} · {E(r["game"])} · {E(t12(r.get("start_ct") or ""))} CT · {E(why)}</span></div>')
-    return ('<div class="betsbox" id="winners-tier"><div class="bh">WINNERS TIER · official straights · unanimous moneylines, model win % 70%+</div>'
-            f'<div class="bm">{E(recline)} · no price band or favorite cap · everything below stays tracking/paper</div>'
+        if r.get("status")=="wait":
+            li.append(f'<div class="bi bn">WAIT: <b>{E(r["pick"])}</b> ML · model {float(r["win_pct"]):.1f}%'
+                      f'<span class="bm">{E(r["sport"])} · {E(r["game"])} · {E(t12(r.get("start_ct") or ""))} CT · {E(r.get("note") or "")}</span></div>')
+    hdr='Official Winners Picks'
+    if not li:
+        li.append('<div class="bn">No plays today.</div>')
+    return (f'<div class="betsbox" id="winners-tier"><div class="bh">{hdr}</div>'
+            f'<div class="bm">{E(recline)}</div>'
             + "".join(li) + '</div>')
+
+def winners_parlays_html(today):
+    """Dec 16 2026 parlays (Luis 6:38 AM CT: "Anything after that we can include in parlays."): 2-leg parlays of
+    Winners-tier parlay legs, own ledger /workspace/betsim/desk2/data/winners_parlay_ledger.csv, separate from the
+    straight Winners record. Grand Line only."""
+    if str(today) < "2026-12-16":
+        return ''
+    import csv as _csv
+    try:
+        rows=[r for r in _csv.DictReader(open("/workspace/betsim/desk2/data/winners_parlay_ledger.csv"))
+              if r.get("date")==str(today)]
+    except Exception:
+        rows=[]
+    legs=[]
+    try:
+        legs=[r for r in _csv.DictReader(open("/workspace/betsim/desk2/data/winners_tier_ledger.csv"))
+              if r.get("date")==str(today) and r.get("tier")=="WINNERS" and (r.get("status")=="parlay_leg"
+              or (r.get("status")=="sit_out" and (r.get("note") or "").startswith("parlay leg left unpaired")))]
+    except Exception:
+        pass
+    def t12(x):
+        try: return dt.datetime.strptime(x, "%H:%M").strftime("%-I:%M %p")
+        except Exception: return x
+    def px(x):
+        x=str(x or "").strip()
+        return ("+"+x) if x and not x.startswith(("-","+")) else x
+    li=[]
+    ids=[]
+    for r in rows:
+        if r["parlay_id"] not in ids: ids.append(r["parlay_id"])
+    for pid in ids:
+        ls=[r for r in rows if r["parlay_id"]==pid]
+        pr=ls[0].get("parlay_result") or "pending"
+        tail="" if pr in ("pending","") else f" · {E(pr)}"
+        parts=" + ".join(f'<b>{E(r["pick"])}</b> ML {float(r["win_pct"]):.1f}% ({E(px(r.get("price")))}, {E(t12(r.get("start_ct") or ""))} CT)' for r in ls)
+        li.append(f'<div class="bi">Parlay {E(pid.split("-")[-1])}: {parts} · $20{tail}<span class="bm">[parlay · not in straight record]</span></div>')
+    used={r["espn_id"] for r in rows}
+    for r in legs:
+        if r["espn_id"] not in used:
+            li.append(f'<div class="bi bn">Sits out (odd parlay leg, not paired): <b>{E(r["pick"])}</b> ML · model {float(r["win_pct"]):.1f}%'
+                      f'<span class="bm">{E(r["sport"])} · {E(r["game"])} · {E(t12(r.get("start_ct") or ""))} CT</span></div>')
+    if not li:
+        li.append('<div class="bn">No parlays today.</div>')
+    hdr='PARLAYS · separate from straights · 2 legs · no nightly limit · $20 each'
+    rule=('legs: Winners-tier picks (unanimous) worse than -300 up to -550 (CBB 75%+, NBA 73%+, NFL/CFB 70%+), no NHL, '
+          'no ROUGH / low-sample, waiting or unpriced legs, no two legs from the same game · paired by highest model win %, each leg used once · an odd leftover leg sits out')
+    return (f'<div class="betsbox" id="winners-parlays"><div class="bh">{hdr}</div>'
+            f'<div class="bm">{rule}</div>' + "".join(li) + '</div>')
+
+def paper_boosters_html(today):
+    """Dec 25 2026 (Luis OK, Edge War Room; Strawhat made the boosters official as their own lane):
+    "Official Boosters (separate record)", shown directly BELOW the Official Winners box and kept out of the
+    Winners record line. Display only: never writes picks, tiers, ledgers or grading, and never touches the
+    Official Winners box. Model win % only (no prices, odds or market no-vig %).
+    Reads BetSim's booster list, first file found:
+      /workspace/betsim/boosters_official/boosters_official.csv   (BetSim's official booster lane, Dec 25)
+      /workspace/betsim/desk2/data/paper_boosters_<YYYY-MM-DD>.csv
+      /workspace/betsim/desk2/data/paper_boosters_latest.csv
+    Columns used: date, booster (or item), sport, game, pick, win_pct (or model_wp / consensus_wp), start_ct, result, tag.
+    If no BetSim booster file exists, 2026-12-25 only falls back to the two rows Strawhat posted that day."""
+    import csv as _csv
+    d=str(today)
+    src=None
+    for p in ("/workspace/betsim/boosters_official/boosters_official.csv",
+              f"/workspace/betsim/desk2/data/paper_boosters_{d}.csv",
+              "/workspace/betsim/desk2/data/paper_boosters_latest.csv"):
+        if os.path.exists(p):
+            src=p; break
+    rows=[]; allrows=[]
+    if src:
+        try:
+            with open(src, newline="") as f:
+                allrows=list(_csv.DictReader(f))
+            rows=[r for r in allrows if (r.get("date") or "").strip()==d]
+        except Exception:
+            rows=[]; allrows=[]
+    elif d=="2026-12-25":
+        rows=[
+            {"date":d,"sport":"NBA","game":"Oklahoma City Thunder @ Minnesota Timberwolves","start_ct":"19:00",
+             "pick":"Minnesota Timberwolves ML","booster":"rested_vs_b2b","model_wp":"62.0","tag":"rested vs OKC on its 3rd game in 4 nights"},
+            {"date":d,"sport":"NBA","game":"Denver Nuggets @ Golden State Warriors","start_ct":"21:30",
+             "pick":"Denver Nuggets ML","booster":"rested_vs_b2b","model_wp":"60.8","tag":"rested vs GSW on its 3rd game in 4 nights"},
+        ]
+    # Winners picks today (read only): a pick already in the Official Winners box is not repeated here
+    official=set()
+    try:
+        for r in _csv.DictReader(open("/workspace/betsim/desk2/data/winners_tier_ledger.csv")):
+            if r.get("date")==d and r.get("tier")=="WINNERS" and r.get("status")=="official":
+                official.add(((r.get("game") or "").strip().lower(), re.sub(r"\s+ml$","",(r.get("pick") or "").strip().lower())))
+    except Exception:
+        pass
+    labels=[("fs_confirm","Full-Site Preview confirms 65–69.9% all-agree"),
+            ("fs_cbb","Full-Site Preview as the college basketball vote"),
+            ("cbb_vote","Full-Site Preview as the college basketball vote"),
+            ("v2.2","Preview v2.2 college basketball"),
+            ("v22","Preview v2.2 college basketball"),
+            ("rest","Rested team vs. a back-to-back team"),
+            ("b2b","Rested team vs. a back-to-back team"),
+            ("nhl","NHL over/under"),
+            ("under_drop","Under dropped, key player hurt"),
+            ("drop_under","Under dropped, key player hurt")]
+    def lab(r):
+        k=(r.get("booster") or r.get("item") or "").strip()
+        kl=k.lower()
+        for key,v in labels:
+            if key in kl: return v
+        return k.replace("_"," ")
+    def wp(r):
+        for c in ("win_pct","model_wp","consensus_wp"):
+            v=pct(r.get(c))
+            if v is not None: return v
+        return None
+    def t12(x):
+        x=(x or "").strip()
+        try: return dt.datetime.strptime(x, "%H:%M").strftime("%-I:%M %p")
+        except Exception: return x
+    # start time: use the file's start_ct; if absent, look it up from the board's games.json kickoff (same date + matchup)
+    kick={}
+    try:
+        _G=json.load(open(REAL)); _G=_G.get("games",_G) if isinstance(_G,dict) else _G
+        for g in _G:
+            k=str(g.get("kickoff_ct") or "")
+            if k[:10]==d and g.get("away") and g.get("home"):
+                kick[f'{g["away"]} @ {g["home"]}'.strip().lower()]=k[11:16]
+    except Exception:
+        pass
+    # Dec 25 detail Strawhat posted for the two rested-team plays
+    detail25={("oklahoma city thunder @ minnesota timberwolves","minnesota timberwolves"):"rested vs OKC on its 3rd game in 4 nights",
+              ("denver nuggets @ golden state warriors","denver nuggets"):"rested vs GSW on its 3rd game in 4 nights"}
+    li=[]; seen=set()
+    for r in rows:
+        game=(r.get("game") or "").strip(); pick=(r.get("pick") or "").strip()
+        start=(r.get("start_ct") or "").strip() or kick.get(game.lower(),"")
+        if not pick: continue
+        pk=re.sub(r"\s+ml$","",pick.lower())
+        if (game.lower(), pk) in official: continue
+        key=(game.lower(), pk, lab(r))
+        if key in seen: continue
+        seen.add(key)
+        w=wp(r)
+        res=(r.get("result") or "").strip()
+        tail="" if res.lower() in ("","pending") else f" · {E(res)}"
+        L=lab(r)
+        if "nhl" in (r.get("booster") or r.get("item") or "").lower() and pick.lower().startswith("over"):
+            L+=" · Over"
+        det=(r.get("tag") or "").strip()
+        if d=="2026-12-25" and (game.lower(), pk) in detail25:
+            det=detail25[(game.lower(), pk)]
+        meta=" · ".join(x for x in (E((r.get("sport") or "").strip()), E(game), (E(t12(start))+" CT") if start else "", E(L), E(det)) if x)
+        li.append(f'<div class="bi"><b>{E(pick)}</b>' + ("" if re.search(r"\b(ml|over|under)\b", pick.lower()) else " ML")
+                  + (f' · model {w:.1f}%' if w is not None else '') + tail + f'<span class="bm">{meta}</span></div>')
+    if not li:
+        li.append('<div class="bn">No boosters today.</div>')
+    # running graded W-L for this lane only (separate from the Winners record), only when the file carries results
+    W=L_=P=0
+    for r in allrows:
+        res=(r.get("result") or "").strip().upper()
+        if res=="W": W+=1
+        elif res=="L": L_+=1
+        elif res in ("P","PUSH"): P+=1
+    recline=(f'<div class="bm">Booster record: {W}-{L_}' + (f'-{P}' if P else '') + '</div>') if (W or L_ or P) else ''
+    return ('<div class="betsbox" id="official-boosters"><div class="bh">Official Boosters (separate record)</div>'
+            + "".join(li) + recline
+            + '<div class="bm">These trends have only about 30–40 graded games each.</div></div>')
+
 
 def all_models_html(today):
     """2026-12-14 (Luis OK, Edge War Room): full Combined Winner Board (every model's call) shown directly under the
@@ -688,7 +854,7 @@ def all_models_html(today):
             rows=list(_csv.DictReader(f))
     except Exception:
         return ''
-    rows=[r for r in rows if (r.get("date") or "")==str(today)]
+    rows=[r for r in rows if (r.get("date") or "")==str(today) and (r.get("tier") or "").strip() != "No engine reported"]
     if not rows:
         return ''
     # sit-outs: same rule as the Winners tier (ML deep-check DROP on a Tier 1 game); the ledger status wins when present
@@ -754,8 +920,13 @@ def all_models_html(today):
         tier1 = t=="Tier 1"
         st=led.get(str(r.get("espn_id")))
         sit = tier1 and (st=="sit_out" if st else (r.get("game") or "").strip() in drops)
+        wait = tier1 and st=="wait"
+        # Dec 15 tweaks: the Winners ledger decides; a Tier 1 game with no ledger row is not in the tier
+        notin = tier1 and not sit and not wait and bool(led) and st!="official"
         tags=[]
-        if sit: tags.append('<span class="amtag amsit">SITS OUT (late check drop)</span>')
+        if sit: continue
+        elif wait: tags.append('<span class="amtag">WAIT (questionable key starter)</span>')
+        elif notin: tags.append('<span class="amtag">tracking (not in Winners tier)</span>')
         elif tier1: tags.append('<span class="amtag amoff">IN WINNERS TIER</span>')
         else: tags.append('<span class="amtag">tracking</span>')
         if (r.get("game_state") or "").strip().lower() in ("tipped","final","live","in_progress"):
@@ -772,15 +943,13 @@ def all_models_html(today):
         if m: built=f" \u00b7 board built {m.group(1)} CT"
     except Exception:
         pass
-    return ('<details class="betsbox" id="all-models" open><summary class="bh" style="cursor:pointer">ALL MODELS \u2014 FULL BOARD '
-            f'({len(rows)} games) \u00b7 tracking only unless in Winners Tier</summary>'
+    return ('<details class="betsbox" id="all-models"><summary class="bh" style="cursor:pointer">All Games \u2014 Model Picks '
+            f'({len(rows)} games)</summary>'
             '<style>#all-models .amh{font-weight:700;font-size:13px;margin:8px 0 2px;color:var(--gold)}'
             '#all-models .amtag{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted)}'
             '#all-models .amoff{color:#2ecc71;border-color:#2ecc71}#all-models .amsit{color:#e74c3c;border-color:#e74c3c}'
             '#all-models .ameng span{white-space:nowrap}#all-models .amdis{text-decoration:underline dotted}'
             '#all-models .amna{opacity:.6}#all-models .amsitrow{opacity:.85}</style>'
-            f'<div class="bm">Every model\'s moneyline call for each game, from the Combined Winner Board{E(built)}. '
-            'Only games marked IN WINNERS TIER are official straights; everything else is tracking only. Model win % only.</div>'
             + "".join(out) + '</details>')
 
 def todays_bets_html(today):
@@ -917,6 +1086,57 @@ def main():
             f'</div><div class="meta"><div class="when">{E(t)}</div><div class="sp">{E(sp)}{a3head}{paperhead}</div></div></div>'
             f'{pl}<div class="cols">{cols}</div>{note_html}</div>'
         )
+    # 2026-12-22 (Luis OK, Edge War Room): add CBB game cards from combined_winner_board_<date>.csv so CBB tab renders on Grand Line.
+    if not any('data-sp="CBB"' in c for c in cards):
+        import csv as _cbbcsv
+        _cbb_dates = sorted(set(dates) | {today})
+        for _cd in _cbb_dates:
+            _cf = f"/workspace/shared-desk/paper-agreement/combined-board/combined_winner_board_{_cd.isoformat()}.csv"
+            if not os.path.exists(_cf):
+                continue
+            try:
+                _crows = [r for r in _cbbcsv.DictReader(open(_cf)) if (r.get("sport") or "").strip().upper() == "CBB"]
+            except Exception:
+                continue
+            _crows.sort(key=lambda r: (str(r.get("unanimous")).lower() != "true", -float(r.get("consensus_wp") or 0)))
+            for r in _crows:
+                _aw = (r.get("away_team") or "?").strip()
+                _hm = (r.get("home_team") or "?").strip()
+                _pk = (r.get("consensus_pick") or "").strip()
+                try:
+                    _wp = float(r.get("consensus_wp") or 0)
+                except ValueError:
+                    _wp = 0.0
+                _uni = str(r.get("unanimous") or "").strip().lower() == "true"
+                _ag = f'{r.get("agree_count") or ""}/{r.get("n_engines") or ""}'
+                _st = (r.get("start_ct") or "").strip()
+                try:
+                    _tstr = dt.datetime.strptime(_st, "%H:%M").strftime("%-I:%M %p CT")
+                except Exception:
+                    _tstr = (_st + " CT") if _st else ""
+                _m_bits = []
+                for _ek, _el in (("betsim_wp", "BetSim"), ("fivesport_wp", "Five-Sport"), ("modellab_wp", "Model Lab")):
+                    if r.get(_ek):
+                        try:
+                            _m_bits.append(f'<div><b>{float(r[_ek]):.1f}%</b><span>{_el}</span></div>')
+                        except ValueError:
+                            pass
+                _badge = '<div class="agree3">unanimous ' + E(_ag) + '</div>' if _uni else f'<div class="paper-slot">split {E(_ag)}</div>'
+                _col_ml = (
+                    f'<div class="col{" star" if _uni and _wp >= 70 else ""}">'
+                    f'<div class="mk">MONEYLINE</div>'
+                    f'<div class="pk">{E(_pk)}</div>'
+                    f'<div class="mo"><b>{_wp:.1f}%</b> model win %</div>'
+                    f'<div class="mg">{"".join(_m_bits)}</div></div>'
+                )
+                cards.append(
+                    f'<div class="c{" agree3play" if _uni and _wp >= 70 else ""}" data-sp="CBB" data-date="{_cd.isoformat()}">'
+                    f'<div class="ghead"><div class="teams">'
+                    f'<div class="tm">{logo_html("CBB", _aw)}<div class="tn">{E(_aw)}</div><div class="ps"></div></div>'
+                    f'<div class="tm">{logo_html("CBB", _hm)}<div class="tn"><span class="at">@</span> {E(_hm)}</div><div class="ps"></div></div>'
+                    f'</div><div class="meta"><div class="when">{E(_tstr)}</div><div class="sp">CBB{_badge}</div></div></div>'
+                    f'<div class="cols">{_col_ml}</div></div>'
+                )
     # sport tab order: NFL, CFB, NBA, NHL, CBB, then any others
     present=sorted({(c.split('data-sp="')[1].split('"')[0] if 'data-sp="' in c else "") for c in cards})
     present=[x for x in present if x]
@@ -1007,8 +1227,8 @@ def main():
         f'<div><div class="t">Grand Line Picks</div><div class="sub">{E(date_label)} · single board · model % only · $20 flat</div></div>'
         '</div></div>'
         +(f'<div class="recstrip-top">{rec_html}</div>' if rec_html else '')+
-        f'{winners_html}{all_models_html(today)}{bets_html}{cbb_html}'
-        f'<div class="rec-note">$20 flat at Bovada · updated {E(now_s)}</div>'
+        f'{winners_html}{paper_boosters_html(today)}{all_models_html(today)}'
+        f'<div class="rec-note">Updated {E(now_s)}</div>'
         '</div></div>'
         f'<div class="navstick"><div class="nav-inner">{dates_html}{tabs}</div></div>'
         f'<main class="board">{body_cards}</main>'
